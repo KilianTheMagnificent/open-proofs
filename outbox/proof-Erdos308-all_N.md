@@ -1,0 +1,18 @@
+# Proof of Erdős Problem 308 (`erdos_308.variants.all_N`)
+
+**Target:** `FormalConjectures/ErdosProblems/308.lean` — `Erdos308.erdos_308.variants.all_N`:
+> For every $N \ge 1$, there exists $m$ such that the set of positive integers representable as a sum of distinct unit fractions with denominators from $\{1, \dots, N\}$ equals $\{1, \dots, m\}$.
+
+**Result:** Proved unconditionally for **all $N \ge 1$** in `OpenProofs/Results/Erdos/P308_erdos_308_variants_all_N.lean` (machine-checked in Lean 4, standard axioms only).
+
+## Proof Overview
+
+Croot (1999) settled the asymptotic statement (`∀ᶠ N in atTop`) via exponential sums. We give a completely elementary, self-contained proof valid uniformly for **every $N \ge 1$** using only rational arithmetic and modular inverses (no real analysis, no prime number estimates, no finite computation):
+
+1. **Downstep reduction:** Since $1$ is representable via $\{1\}$ and representable integers are bounded by $N$, it suffices to show that for every $N \ge 1$ and $k \ge 1$, representability of $k + 1$ implies representability of $k$. Given $B \subseteq \{1, \dots, N\}$ summing to $k + 1$, if $1 \in B$ we take $B \setminus \{1\}$.
+2. **Preserving large primes ($p > \max(2, y)$):** Suppose $1 \notin B$ and set $y = \lfloor \sqrt{N} \rfloor$, $E = \lfloor \log_2 N \rfloor$, $P_2 = \{1, 2, 4, \dots, 2^E\}$. Every $n \le N$ has at most one odd prime factor $p > y$, so the blocks $B_p = \{n \in B : p \mid n\}$ are pairwise disjoint, each has sum $< N/p^2 < 1$, each has denominator coprime to $p$ (as $\sum_{n \in B} 1/n \in \mathbb{Z}$), and every $n = pm \in B_p$ has $m \le y$, so $q^{v_q(n)}(q - 1) \le y(y - 1) < N$ for every odd prime $q \le y$.
+3. **Smooth pool and telescoping bound:** Let $A_0$ consist of all $n \in [1, N]$ whose prime factors are $\le \max(2, y)$ and satisfy $q^{v_q(n)}(q - 1) \le N$ for all odd primes $q \le y$. Every $n \in (B \setminus B_{\text{big}}) \setminus A_0$ is divisible by $q^{e_0}$ for some odd prime $q \le y$ with $e_0 \ge 2$ and $q^{e_0}(q - 1) > N$, giving quotient $\le q - 2$. By a telescoping induction on $y \ge 2$,
+   $$\sum_{q=3}^{y} \frac{H_{q-2}}{q^2} \le 1 - \frac{H_{y-1} + 1}{y} < 1.$$
+   Since $1 \in A_0 \setminus B$, we obtain $\sum_{n \in B_{\text{big}} \cup A_0} \frac{1}{n} > (k + 1) + 1 - 1 = k + 1$.
+4. **Chunk windowing:** For each odd prime $q \le y$ and $1 \le e \le e_{\max}(q)$, define the control set $C_{q,e} = \{q^e 2^{a(q,e)} r : 1 \le r \le q - 1\} \subseteq A_0$ with maximal $a(q,e)$. Starting from $P_2$ (sum $< 2 \le k + 1$), append chunks in order: $C_{q,e}$ in increasing lexicographic order, then $B_p$, then singletons $\{x\}$ ($x \in A_0 \setminus C$). Each chunk has sum $< 1$, so the first prefix reaching $\ge k + 1$ forms a set $U$ with sum in $[k + 1, k + 2)$.
+5. **Single-element reverse-lex odd elimination and dyadic clearing:** Processing the included levels $(q, e)$ in reverse lexicographic order, at each level we erase at most **one** element $q^e 2^a r \in C_{q,e}$ (chosen via $(2^a \cdot (q^e S))^{-1} \bmod q$) to reduce the $q$-adic denominator exponent from $e$ to $e - 1$ without disturbing larger primes or $P_2$. The total erased mass is strictly less than $\frac{1}{2} + \frac{1}{2} = 1$ (from $\sum_{\text{odd } q \le y} 2(q-1)/N \le (y^2-1)/(2N) < \frac{1}{2}$ for $e = 1$, and $\sum_{q=3}^y \frac{1}{q(q-1)} = \frac{1}{2} - \frac{1}{y} < \frac{1}{2}$ for $e \ge 2$). Finally, $2^E S_{\text{odd}} \in \mathbb{N}$, so deleting the binary expansion of its fractional part from $P_2 \setminus \{1\}$ (erasing $< 1$) leaves $1 \in U_{\text{fin}}$ with exact integer sum $\text{val} \in \{k, k + 1\}$. Dropping $1$ if $\text{val} = k + 1$ represents $k$.

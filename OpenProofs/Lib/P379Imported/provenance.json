@@ -1,0 +1,18 @@
+{
+  "repository": "teorth/analysis",
+  "commit": "4f623b0f4cacdb967f1f8132db0becaee0f1fb3d",
+  "path": "Analysis/Misc/erdos_379.lean",
+  "source_git_blob": "764c2ecb0bc6f99147ed91a2fe37e94b0bcc9f84",
+  "source_sha256": "b427d917b2f5c09ea282f3756c1ecc167ec50fb31f31f0f13177816bdab2ec33",
+  "license": "Apache-2.0",
+  "license_git_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+  "license_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+  "notice": "None in pinned root listing",
+  "adaptations": [
+    "Current upstream import",
+    "Isolated OpenProofs.Lib.P379Imported namespace",
+    "Prominent adaptation notice; original attribution retained"
+  ],
+  "installed_file": "OpenProofs/Lib/P379Imported/PrimePowers.lean",
+  "installed_sha256": "8de019159c24f2b5e2a5732a2ed35a617d6d7686df92ad6ea84b722e648c2028"
+}

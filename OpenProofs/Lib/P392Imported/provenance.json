@@ -1,0 +1,21 @@
+{
+  "target": "Erdos392.erdos_392.variants.implication",
+  "source_url": "https://github.com/anatoliiohorodnyk/lean-fc-proofs/blob/5da9642575b26c2c816a49bcb56b33fed5456619/Proofs/T_Erdos392_erdos_392_variants_implication.lean",
+  "source_commit": "5da9642575b26c2c816a49bcb56b33fed5456619",
+  "source_blob": "0fc097232c544dd00f00ad1e8c9c1a569d6585f6",
+  "source_sha256": "4e5dd9da5bb3cf5f60705c1db6d4102dc3585584cd36ab8b397077767ea0c9d8",
+  "license": "Apache-2.0",
+  "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "root_notice": false,
+  "status": "Claimed; scratch compiles with zero errors and warnings",
+  "adaptations": [
+    "Import pinned current upstream",
+    "Isolated namespace",
+    "Omit unproved source statement declarations",
+    "Remove category metadata",
+    "Use current qualified statement types",
+    "Module documentation added"
+  ],
+  "installed_library": "OpenProofs/Lib/P392Imported/FactorialPairing.lean"
+}

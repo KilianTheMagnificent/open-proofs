@@ -1,6 +1,6 @@
 # Possible misformalization: Erdős 552 (`Erdos552.erdos_552.parts.i`)
 
-Status: draft for the owner. Nothing has been filed or sent.
+Status: **SUPERSEDED — DO NOT FILE.** Already reported upstream in `#7493` (and addressed by `#7495`). Kept here only as an archival note.
 
 - Upstream: google-deepmind/formal-conjectures at `96343eeb5990ff13735e728cd0195eff0156a3bb`, `FormalConjectures/ErdosProblems/552.lean`
 - Informal source: https://www.erdosproblems.com/552

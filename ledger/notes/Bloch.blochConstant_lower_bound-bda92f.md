@@ -1,0 +1,5 @@
+# Attempt log: `Bloch.blochConstant_lower_bound`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T04:21:49Z [agent] failed: Proved bcAdmissibleBounded by applying the admissible-radius condition to the identity map and the checked ball-containment radius bound. le_csSup now reduces the target exactly to a uniform schlicht disk of radius sqrt(3)/4 + 2*10^(-4) for every normalized holomorphic disk map; op try leaves only that goal, with zero warnings. Local name/type searches find no proved quantitative Bloch or schlicht-disk lower bound: matching sharp bounds upstream are unproved, and qualitative open mapping gives no uniform radius. Saved partial proof has the correct open-domain, exact-image, injectivity obligations. Next step requires the quantitative Chen-Gauthier estimate, not more supremum manipulation. No misformalization found. [work saved to work/attempts/Bloch.blochConstant_lower_bound-bda92f.lean; ./op begin restores it]

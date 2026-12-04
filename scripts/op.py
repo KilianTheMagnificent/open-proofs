@@ -24,11 +24,20 @@ Commands (all print plain text; most accept --json):
   build MODULE...                  lake build under the global build lock with resource caps
   commit -m MSG                    commit ledger/claims/notes/outbox/docs and checked results
   preflight [--full] | recheck     checker self-tests | re-check every claim
+  dashboard [--open|--serve]       founder dashboard & outbox review inbox (work/dashboard.html)
+  bench status|test|run|pari|sat|z3  fast math & counterexample solver workbench
+  smart-search build|find|shape|similar|stats  fast incremental SQLite FTS5 & shape search
+  smart-triage report|clusters|quickscan       feasibility scoring, clusters & full quick-scan
+  isolated-swarm [--provers N]     isolated-worktree multi-model swarm with cost telemetry
+  costs [--write] [--json]         throughput, pass rates, and API spend tracker
+  cleanup [--days N] [--apply]     safe scratch-folder disk analyzer & stale-log cleaner
+  publish-check [--json]           one-button CI, ledger, privacy, README & outbox health check
 
 Resource caps (environment, with defaults): OP_LEAN_THREADS=2 (LEAN_NUM_THREADS for builds,
-`-j` for try), OP_LEAN_MEMORY_MB=8192 (`lean -M`), OP_TRY_TIMEOUT=300 s, OP_MAX_TRIES=4 concurrent
-`try` processes, OP_BUILD_TIMEOUT=3600 s, OP_LOCK_TTL_HOURS=3. Builds and checks are serialized
-by a global build lock, so N parallel provers never run more than one `lake build` at a time.
+`-j` for try), OP_LEAN_MEMORY_MB=8192 (`lean -M`), OP_TRY_TIMEOUT=300 s, OP_MAX_TRIES=2 concurrent
+`try` processes, OP_MAX_CHECK_PROCS=1 (RAM-capped <=2 on 48 GB), OP_CHECK_MAX_RSS_MB (~30% RAM,
+<=14 GB), OP_BUILD_TIMEOUT=3600 s, OP_LOCK_TTL_HOURS=3. Builds and checks are serialized by locks,
+so N parallel provers never run more than the safe memory cap at a time.
 """
 
 from __future__ import annotations
@@ -42,6 +51,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import socket
 import subprocess
 import sys
@@ -68,7 +78,7 @@ CAPS = {
     "threads": int(os.environ.get("OP_LEAN_THREADS", "2")),
     "memory_mb": int(os.environ.get("OP_LEAN_MEMORY_MB", "8192")),
     "try_timeout": int(os.environ.get("OP_TRY_TIMEOUT", "300")),
-    "max_tries": int(os.environ.get("OP_MAX_TRIES", "4")),
+    "max_tries": int(os.environ.get("OP_MAX_TRIES", "2")),
     "build_timeout": int(os.environ.get("OP_BUILD_TIMEOUT", "3600")),
     "lock_ttl_h": float(os.environ.get("OP_LOCK_TTL_HOURS", "3")),
 }
@@ -347,16 +357,39 @@ def scaffold_paths(module: str, local_name: str) -> tuple[Path, str]:
 # ----------------------------------------------------------------------------- building and compiling
 
 
+def run_proc_group(cmd: list[str], cwd: Path, env: dict, timeout: int) -> tuple[int, str, bool]:
+    proc = subprocess.Popen(
+        cmd,
+        cwd=cwd,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return proc.returncode, (out or "") + (err or ""), False
+    except subprocess.TimeoutExpired:
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(proc.pid, signal.SIGKILL)
+        out, err = proc.communicate()
+        return 124, (out or "") + (err or ""), True
+
+
 def build(modules: list[str], quiet: bool = False) -> tuple[int, str]:
     if not modules:
         return 0, ""
     with flock("build"):
-        p = subprocess.run(["lake", "build", *modules], cwd=ROOT, env=lean_env(), capture_output=True,
-                           text=True, timeout=CAPS["build_timeout"])
-    out = "\n".join(l for l in (p.stdout + p.stderr).splitlines() if not l.startswith(("✔", "⣿", "info:")))
-    if not quiet and p.returncode != 0:
+        rc, raw, timed_out = run_proc_group(["lake", "build", *modules], cwd=ROOT, env=lean_env(),
+                                            timeout=CAPS["build_timeout"])
+    if timed_out:
+        raw = f"{raw}\ntimeout after {CAPS['build_timeout']}s"
+    out = "\n".join(l for l in raw.splitlines() if not l.startswith(("✔", "⣿", "info:")))
+    if not quiet and rc != 0:
         print(out[-3000:])
-    return p.returncode, out
+    return rc, out
 
 
 def imports_of(path: Path) -> list[str]:
@@ -378,14 +411,8 @@ def ensure_deps(path: Path) -> list[str]:
 def run_lean(path: Path, timeout: int) -> tuple[list[dict], str, float, bool]:
     t0 = time.time()
     cmd = ["lake", "env", "lean", "--json", f"-j{CAPS['threads']}", f"-M{CAPS['memory_mb']}", str(path)]
-    rc = None
     with try_slot():
-        try:
-            p = subprocess.run(cmd, cwd=ROOT, env=lean_env(), capture_output=True, text=True, timeout=timeout)
-            out, timed_out, rc = p.stdout + p.stderr, False, p.returncode
-        except subprocess.TimeoutExpired as e:
-            out = (e.stdout or b"").decode() if isinstance(e.stdout, bytes) else (e.stdout or "")
-            timed_out = True
+        rc, out, timed_out = run_proc_group(cmd, cwd=ROOT, env=lean_env(), timeout=timeout)
     msgs, other = [], []
     for line in out.splitlines():
         if line.startswith("{"):
@@ -431,6 +458,8 @@ def format_msgs(msgs: list[dict], fname: str) -> list[str]:
 
 
 def cmd_status(args) -> int:
+    import check
+
     q = load_queue()
     counts: dict[str, int] = {}
     for t in q["targets"]:
@@ -443,7 +472,11 @@ def cmd_status(args) -> int:
         res = json.loads(RESULTS.read_text()).get("results", {})
     recent = sorted(res.items(), key=lambda kv: kv[1]["check"]["checked_at"], reverse=True)[: (3 if args.brief else 8)]
     npass = sum(1 for v in res.values() if v["check"]["verdict"] == "PASS")
-    print(f"open-proofs on branch {branch} | claims: {npass}/{len(res)} PASS | queue: "
+    tb_hash = check.trusted_base_hash(ROOT)
+    ncurr = sum(1 for v in res.values()
+                if v["check"]["verdict"] == "PASS" and v["check"].get("trusted_base_sha256") == tb_hash)
+    curr_note = "" if ncurr == npass else f" ({ncurr} current checker)"
+    print(f"open-proofs on branch {branch} | claims: {npass}/{len(res)} PASS{curr_note} | queue: "
           + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
     if inprog:
         print("in progress:")
@@ -676,6 +709,10 @@ def touch_claims_for(src: Path) -> None:
             lp.write_text(json.dumps(lk))
 
 
+_TRY_PLACEHOLDER_RULES = {"sorry", "sorry (raw text)"}
+ALLOWED_SEARCH_TACTICS = {"exact?", "apply?", "rw?", "simp?", "aesop?", "hint"}
+
+
 def cmd_try(args) -> int:
     import lint
 
@@ -684,12 +721,30 @@ def cmd_try(args) -> int:
         src = (Path.cwd() / src).resolve()
     if not src.exists():
         die(f"no such file: {args.file}")
+    rel = str(src.relative_to(ROOT)) if ROOT in src.parents else str(src)
+    role = lint.role_of(src, ROOT) if (ROOT / "OpenProofs") in src.parents else "result"
+    findings = lint.lint_file(src, role, ROOT)
+    blocking = [f for f in findings if f.rule not in _TRY_PLACEHOLDER_RULES]
+    if blocking:
+        if args.json:
+            print(json.dumps({"file": rel, "seconds": 0.0, "timed_out": False,
+                              "errors": len(blocking), "warnings": 0,
+                              "messages": [], "lint_errors": [f.to_json() for f in blocking],
+                              "stderr": ""}, ensure_ascii=False))
+        else:
+            print(f"== LINT FAIL (refusing to compile {rel}): {len(blocking)} finding(s): "
+                  + "; ".join(f"line {f.line}: {f.rule}" for f in blocking[:8]))
+        return 1
     if not args.no_build_deps:
         ensure_deps(src)
     touch_claims_for(src)
     target = goals_copy(src) if args.goals else src
+    if target != src:
+        target_blocking = [f for f in lint.lint_file(target, "result", ROOT) if f.rule not in _TRY_PLACEHOLDER_RULES]
+        if target_blocking:
+            target.unlink(missing_ok=True)
+            die("generated goals copy failed lint")
     msgs, other, secs, timed_out = run_lean(target, args.timeout or CAPS["try_timeout"])
-    rel = str(src.relative_to(ROOT)) if ROOT in src.parents else str(src)
     errs = [m for m in msgs if m["severity"] == "error"]
     warns = [m for m in msgs if m["severity"] == "warning"]
     sorry_w = [m for m in warns if "sorry" in m["data"]]
@@ -702,9 +757,6 @@ def cmd_try(args) -> int:
             print(l if len(l) < 4000 else l[:4000] + " …")
         if other.strip():
             print(other[-2000:])
-    findings = []
-    if ROOT in src.parents and "OpenProofs" in src.parts:
-        findings = lint.lint_file(src, lint.role_of(src, ROOT), ROOT)
     status = "TIMEOUT" if timed_out else ("FAIL" if errs else ("OK, but placeholders remain" if sorry_w else "OK"))
     if not args.json:
         print(f"== {status}: {len(errs)} error(s), {len(warns)} warning(s), {secs:.1f}s "
@@ -785,15 +837,28 @@ def cmd_search(args) -> int:
         print(f"== {len(hits)} match(es){' (showing ' + str(args.limit) + ')' if len(hits) > args.limit else ''}")
         return 0
     # exact / apply / rw ... harness
+    import lint
+
+    tactic = args.tactic or "exact?"
+    if tactic not in ALLOWED_SEARCH_TACTICS:
+        die(f"disallowed search tactic {tactic!r}; allowed: {', '.join(sorted(ALLOWED_SEARCH_TACTICS))}")
     TRYDIR.mkdir(parents=True, exist_ok=True)
     imports = args.imports or ["Mathlib"]
+    for m in imports:
+        if any(ch in m for ch in ("\n", "\r", ";")):
+            die(f"invalid import module: {m!r}")
+    if args.open and any(ch in args.open for ch in ("\n", "\r")):
+        die("invalid --open value")
     probe = TRYDIR / f"search_{os.getpid()}.lean"
     body = [f"import {m}" for m in imports] + [""]
     if args.open:
         body.append(f"open {args.open}")
-    tactic = args.tactic or "exact?"
     body += [f"example {args.ctx or ''} : {args.pattern} := by", f"  {tactic}", ""]
     probe.write_text("\n".join(body))
+    probe_findings = lint.lint_file(probe, "result", ROOT)
+    if probe_findings:
+        probe.unlink(missing_ok=True)
+        die("search probe failed lint: " + "; ".join(f"line {f.line}: {f.rule}" for f in probe_findings[:8]), 1)
     msgs, other, secs, to = run_lean(probe, args.timeout or CAPS["try_timeout"])
     sugg = [m["data"] for m in msgs if "Try this" in m["data"] or m["severity"] == "information"]
     errs = [m["data"] for m in msgs if m["severity"] == "error"]
@@ -808,26 +873,73 @@ def cmd_search(args) -> int:
     return 0 if sugg else 1
 
 
-def ensure_claim(target_or_claim: str, args) -> str:
-    claims = json.loads(CLAIMS.read_text())
-    ids = {c["id"] for c in claims["claims"]}
-    if target_or_claim in ids:
-        return target_or_claim
+def claim_is_verified(cid: str) -> bool:
+    import check
+
+    if not RESULTS.exists():
+        return False
+    res = json.loads(RESULTS.read_text()).get("results", {}).get(cid)
+    return bool(
+        res
+        and res.get("check", {}).get("verdict") == "PASS"
+        and res.get("check", {}).get("trusted_base_sha256") == check.trusted_base_hash(ROOT)
+    )
+
+
+def claim_exists(target_or_claim: str) -> bool:
+    claims = json.loads(CLAIMS.read_text())["claims"]
+    if any(c["id"] == target_or_claim for c in claims):
+        return True
     q = load_queue()
-    t = find_target(q, target_or_claim)
-    existing = next((c for c in claims["claims"] if c.get("ref_theorem") == t["ref_theorem"]
-                     and c.get("ref_module") == t["ref_module"]), None)
-    if existing:
-        return existing["id"]
+    t = next((x for x in q["targets"] if x["id"] == target_or_claim), None)
+    if t is None:
+        return False
+    return any(c.get("ref_theorem") == t["ref_theorem"] and c.get("ref_module") == t["ref_module"] for c in claims)
+
+
+def ensure_claim(target_or_claim: str, args, verified: bool = False) -> str:
+    requested = getattr(args, "assessment", None) or "proved"
+    claims = json.loads(CLAIMS.read_text())
+    existing = next((c for c in claims["claims"] if c["id"] == target_or_claim), None)
+    t = None
+    if existing is None:
+        q = load_queue()
+        t = find_target(q, target_or_claim)
+        existing = next((c for c in claims["claims"] if c.get("ref_theorem") == t["ref_theorem"]
+                         and c.get("ref_module") == t["ref_module"]), None)
+    if existing is not None:
+        cid = existing["id"]
+        is_verified = verified or claim_is_verified(cid)
+        target_assessment = None
+        if not is_verified and existing.get("assessment") == "proved":
+            target_assessment = "unverified"
+        elif is_verified and (existing.get("assessment") == "unverified" or getattr(args, "assessment", None)):
+            target_assessment = requested
+        if target_assessment is not None or (is_verified and (getattr(args, "summary", None) or getattr(args, "notes", None))):
+            with flock("claims", timeout=60):
+                claims = json.loads(CLAIMS.read_text())
+                for c in claims["claims"]:
+                    if c["id"] == cid:
+                        if target_assessment is not None:
+                            c["assessment"] = target_assessment
+                        if getattr(args, "summary", None):
+                            c["summary"] = args.summary
+                        if getattr(args, "notes", None):
+                            c["notes"] = args.notes
+                        break
+                CLAIMS.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + "\n")
+        return cid
     sc = t.get("scaffold")
-    if not sc and not (args.module and args.theorem):
+    if not sc and not (getattr(args, "module", None) and getattr(args, "theorem", None)):
         die("no scaffold recorded for this target; pass --module and --theorem")
-    module = args.module or sc["module"]
-    theorem = args.theorem or sc["theorem"]
+    module = getattr(args, "module", None) or sc["module"]
+    theorem = getattr(args, "theorem", None) or sc["theorem"]
+    is_verified = verified or claim_is_verified(t["id"])
+    assessment = requested if (is_verified or requested != "proved") else "unverified"
     claim = {"id": t["id"], "module": module, "theorem": theorem, "ref_kind": t.get("ref_kind", "upstream"),
              "ref_module": t["ref_module"], "ref_theorem": t["ref_theorem"], "tier": t.get("tier", "a"),
-             "assessment": args.assessment or "proved", "summary": args.summary or "",
-             "notes": args.notes or ""}
+             "assessment": assessment, "summary": getattr(args, "summary", None) or "",
+             "notes": getattr(args, "notes", None) or ""}
     with flock("claims", timeout=60):
         claims = json.loads(CLAIMS.read_text())
         if claim["id"] not in {c["id"] for c in claims["claims"]}:
@@ -837,15 +949,49 @@ def ensure_claim(target_or_claim: str, args) -> str:
     return claim["id"]
 
 
+def finalize_claim_check(cid: str, args, passed: bool, preexisting: bool) -> None:
+    import check
+
+    if passed and claim_is_verified(cid):
+        ensure_claim(cid, args, verified=True)
+        if RESULTS.exists():
+            data = json.loads(RESULTS.read_text())
+            claims_by_id = {c["id"]: c for c in json.loads(CLAIMS.read_text())["claims"]}
+            if cid in data.get("results", {}) and cid in claims_by_id:
+                data["results"][cid]["claim"] = claims_by_id[cid]
+                RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+                check.render_ledger(ROOT)
+    elif not passed and not preexisting and not claim_is_verified(cid):
+        with flock("claims", timeout=60):
+            claims = json.loads(CLAIMS.read_text())
+            filtered = [c for c in claims["claims"] if c["id"] != cid]
+            if len(filtered) != len(claims["claims"]):
+                claims["claims"] = filtered
+                CLAIMS.write_text(json.dumps(claims, indent=1, ensure_ascii=False) + "\n")
+            if RESULTS.exists():
+                data = json.loads(RESULTS.read_text())
+                if cid in data.get("results", {}):
+                    del data["results"][cid]
+                    RESULTS.write_text(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+                    check.render_ledger(ROOT)
+
+
 def cmd_check(args) -> int:
+    preexisting = claim_exists(args.target)
     cid = ensure_claim(args.target, args)
     print(f"op: waiting for the build lock, then running the full checker on {cid}", flush=True)
     with flock("build"):
-        p = subprocess.run([sys.executable, "scripts/check.py", "--claim", cid, "--record"], cwd=ROOT,
-                           env=lean_env(), capture_output=True, text=True, timeout=CAPS["build_timeout"])
-    out = p.stdout + p.stderr
+        rc, out, timed_out = run_proc_group(
+            [sys.executable, "scripts/check.py", "--claim", cid, "--record"],
+            cwd=ROOT,
+            env=lean_env(),
+            timeout=CAPS["build_timeout"],
+        )
+        if timed_out:
+            out = f"{out}\ntimeout after {CAPS['build_timeout']}s"
+        finalize_claim_check(cid, args, passed=(rc == 0), preexisting=preexisting)
     print(out[-6000:])
-    return p.returncode
+    return rc
 
 
 def cmd_finish(args) -> int:
@@ -856,8 +1002,8 @@ def cmd_finish(args) -> int:
         t = find_target(q, args.target)
         claim = args.claim
         if args.outcome == "proved" or (args.outcome == "possible-misformalization" and claim):
+            claims = json.loads(CLAIMS.read_text())["claims"]
             if not claim:
-                claims = json.loads(CLAIMS.read_text())["claims"]
                 c = next((c for c in claims if c["id"] == t["id"] or (
                     c.get("ref_theorem") == t["ref_theorem"] and c.get("ref_module") == t["ref_module"])), None)
                 claim = c and c["id"]
@@ -866,6 +1012,14 @@ def cmd_finish(args) -> int:
                 die(f"refusing: no PASS verdict recorded for claim {claim!r}; run ./op check first", 3)
             if res["check"]["trusted_base_sha256"] != check.trusted_base_hash(check.ROOT):
                 die("refusing: the recorded PASS predates a trusted-base change; re-run ./op check", 3)
+            if args.outcome == "proved":
+                cobj = next((c for c in claims if c["id"] == claim), None) or res.get("claim") or {}
+                if cobj.get("ref_module") != t.get("ref_module") or cobj.get("ref_theorem") != t.get("ref_theorem"):
+                    die(
+                        f"refusing: claim {claim!r} proves {cobj.get('ref_module')}.{cobj.get('ref_theorem')}, "
+                        f"not target {t.get('ref_module')}.{t.get('ref_theorem')}",
+                        3,
+                    )
         if not t.get("attempts") or t["attempts"][-1].get("outcome") is not None:
             t.setdefault("attempts", []).append({"started": None})
         t["attempts"][-1].update({"finished": now(), "outcome": args.outcome, "notes": args.notes, "claim": claim})
@@ -1021,9 +1175,10 @@ def config() -> dict:
     c = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
     env_map = {"OP_PROVERS": ("provers", int), "OP_PROVER_CLI": ("prover_cli", str),
                "OP_PROVER_MODEL": ("prover_model", str), "OP_MAX_TURNS": ("max_turns", int),
-               "OP_BUDGET": ("budget_targets", int), "OP_WORKER_TIMEOUT_MINUTES": ("worker_timeout_minutes", int)}
+               "OP_BUDGET": ("budget_targets", int), "OP_MAX_BUDGET_USD": ("max_budget_usd", float),
+               "OP_WORKER_TIMEOUT_MINUTES": ("worker_timeout_minutes", int)}
     for var, (key, typ) in env_map.items():
-        if os.environ.get(var):
+        if var in os.environ and (typ is str or os.environ[var] != ""):
             c[key] = typ(os.environ[var])
     return c
 
@@ -1039,7 +1194,17 @@ def cmd_config(args) -> int:
 
 
 def current_branch() -> str:
-    head = (ROOT / ".git" / "HEAD").read_text().strip()
+    git_entry = ROOT / ".git"
+    if git_entry.is_file():
+        txt = git_entry.read_text().strip()
+        if txt.startswith("gitdir:"):
+            gd = Path(txt.split(":", 1)[1].strip())
+            git_dir = gd if gd.is_absolute() else (ROOT / gd)
+        else:
+            git_dir = git_entry
+    else:
+        git_dir = git_entry
+    head = (git_dir / "HEAD").read_text().strip()
     return head.split("refs/heads/")[-1] if head.startswith("ref:") else head[:12]
 
 
@@ -1104,13 +1269,20 @@ def cmd_begin(args) -> int:
 def cmd_done(args) -> int:
     q = load_queue()
     t = find_target(q, args.target)
+    preexisting = claim_exists(args.target)
     cid = ensure_claim(args.target, args)
     print(f"op: running the full checker on {cid} (waits for the build lock)", flush=True)
     with flock("build"):
-        p = subprocess.run([sys.executable, "scripts/check.py", "--claim", cid, "--record"], cwd=ROOT,
-                           env=lean_env(), capture_output=True, text=True, timeout=CAPS["build_timeout"])
-    out = p.stdout + p.stderr
-    if p.returncode != 0:
+        rc, out, timed_out = run_proc_group(
+            [sys.executable, "scripts/check.py", "--claim", cid, "--record"],
+            cwd=ROOT,
+            env=lean_env(),
+            timeout=CAPS["build_timeout"],
+        )
+        if timed_out:
+            out = f"{out}\ntimeout after {CAPS['build_timeout']}s"
+        finalize_claim_check(cid, args, passed=(rc == 0), preexisting=preexisting)
+    if rc != 0:
         print(out[-5000:])
         print(f"== FAIL: the checker rejected {cid}. Fix the reported layer and run ./op done again "
               f"(or ./op giveup '{t['id']}' --notes ...).")
@@ -1157,10 +1329,15 @@ def fill(template: list, values: dict) -> list:
     out = []
     for part in template:
         if part == "{model_flag}":
-            out += values["model_flag"]
+            out += values.get("model_flag", [])
+        elif part == "{budget_flag}":
+            out += values.get("budget_flag", [])
         else:
             out.append(part.format(**values))
     return [x for x in out if x != ""]
+
+
+CLAUDE_MODEL_ALIASES = {"opus", "sonnet", "haiku", "fable"}
 
 
 PROVER_PROMPT = (
@@ -1177,24 +1354,41 @@ def cmd_swarm(args) -> int:
     c = config()
     n = args.provers or c.get("provers", 3)
     cli = args.cli or c.get("prover_cli", "claude")
-    model = args.model if args.model is not None else c.get("prover_model", "")
+    if args.model is not None:
+        model = args.model
+    else:
+        cfg_model = c.get("prover_model", "opus" if cli == "claude" else "")
+        if cli != c.get("prover_cli", "claude") and "OP_PROVER_MODEL" not in os.environ and cfg_model in CLAUDE_MODEL_ALIASES:
+            model = ""
+        else:
+            model = cfg_model
     budget = args.budget if args.budget is not None else c.get("budget_targets", 0)
+    max_budget_usd = (args.max_budget_usd if getattr(args, "max_budget_usd", None) is not None
+                      else c.get("max_budget_usd", 25.0 if cli == "claude" else 0))
     max_turns = c.get("max_turns", 120)
     timeout = 60 * c.get("worker_timeout_minutes", 120)
     tmpl = c["cli"][cli]
     mflag = [x.format(model=model) for x in c["model_flag"][cli]] if model else []
+    budget_flag_map = c.get("budget_flag") or {"claude": ["--max-budget-usd", "{max_budget_usd}"]}
+    bflag = ([x.format(max_budget_usd=f"{float(max_budget_usd):g}") for x in budget_flag_map.get(cli, [])]
+             if max_budget_usd and float(max_budget_usd) > 0 else [])
     logdir = ROOT / "work" / "swarm"
     logdir.mkdir(parents=True, exist_ok=True)
     running: dict = {}
     started = 0
-    print(f"swarm: {n} worker(s), cli={cli}, model={model or '(CLI default)'}, budget={budget or 'unlimited'}")
+    budget_usd_desc = f"{float(max_budget_usd):g}" if bflag else ("unlimited" if budget_flag_map.get(cli) else "n/a")
+    print(f"swarm: {n} worker(s), cli={cli}, model={model or '(CLI default)'}, "
+          f"budget={budget or 'unlimited'}, max_budget_usd={budget_usd_desc}")
     while True:
         for k in list(running):
             proc, tid, t0, fh = running[k]
             if proc.poll() is None and time.time() - t0 < timeout:
                 continue
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.killpg(proc.pid, signal.SIGKILL)
             if proc.poll() is None:
                 proc.kill()
+            proc.wait()
             fh.close()
             del running[k]
             q = load_queue()
@@ -1212,7 +1406,10 @@ def cmd_swarm(args) -> int:
                 can_start = False
                 break
             prompt = PROVER_PROMPT.format(target=t["id"], agent=agent)
-            cmd = fill(tmpl, {"prompt": prompt, "max_turns": max_turns, "model_flag": mflag, "root": str(ROOT)})
+            cmd = fill(tmpl, {"prompt": prompt, "max_turns": max_turns, "model_flag": mflag,
+                              "budget_flag": bflag, "root": str(ROOT)})
+            if bflag and "{budget_flag}" not in tmpl:
+                cmd += bflag
             if args.dry_run:
                 print("would run:", " ".join(cmd[:3]), "…")
                 cmd_release(argparse.Namespace(target=t["id"], reason="swarm dry run"))
@@ -1220,7 +1417,8 @@ def cmd_swarm(args) -> int:
             fh = open(logdir / f"{agent}-{slug(t['id'])}.log", "w")
             env = lean_env()
             env["OP_AGENT"] = agent
-            proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT)
+            proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
             running[f"w{slot}"] = (proc, t["id"], time.time(), fh)
             started += 1
             print(f"swarm: worker w{slot} started on {t['id']} (pid {proc.pid})", flush=True)
@@ -1238,12 +1436,35 @@ def cmd_preflight(args) -> int:
         return subprocess.call(cmd, cwd=ROOT, env=lean_env())
 
 
-def cmd_recheck(_args) -> int:
+def cmd_recheck(args) -> int:
+    cmd = [sys.executable, "scripts/check.py", "--stale" if args.stale else "--all", "--record"]
+    if args.no_clean:
+        cmd.append("--no-clean")
+    if args.workers:
+        cmd.extend(["--workers", str(args.workers)])
     with flock("build"):
-        return subprocess.call([sys.executable, "scripts/check.py", "--all", "--record"], cwd=ROOT, env=lean_env())
+        return subprocess.call(cmd, cwd=ROOT, env=lean_env())
 
 
 def main() -> int:
+    # Pass-through subcommands implemented under tools/ (keeps core CLI compact and trusted base untouched)
+    tool_cmds = {
+        "dashboard": "tools.dashboard",
+        "bench": "tools.math_bench",
+        "smart-search": "tools.smart_search",
+        "smart-triage": "tools.triage_smart",
+        "isolated-swarm": "tools.worktree_swarm",
+        "costs": "tools.cost_tracker",
+        "cleanup": "tools.cleanup_work",
+        "publish-check": "tools.publish_check",
+    }
+    if len(sys.argv) >= 2 and sys.argv[1] in tool_cmds:
+        import importlib
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        mod = importlib.import_module(tool_cmds[sys.argv[1]])
+        return int(mod.main(sys.argv[2:]) or 0)
+
     ap = argparse.ArgumentParser(prog="op", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("status"); p.add_argument("--brief", action="store_true")
@@ -1265,7 +1486,8 @@ def main() -> int:
     p = sub.add_parser("config"); p.add_argument("--get")
     p = sub.add_parser("stop"); p.add_argument("--clear", action="store_true")
     p = sub.add_parser("swarm"); p.add_argument("--provers", type=int); p.add_argument("--cli")
-    p.add_argument("--model"); p.add_argument("--budget", type=int); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--model"); p.add_argument("--budget", type=int); p.add_argument("--max-budget-usd", type=float)
+    p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("try"); p.add_argument("file"); p.add_argument("--goals", action="store_true")
     p.add_argument("--timeout", type=int); p.add_argument("--json", action="store_true")
     p.add_argument("--no-build-deps", action="store_true")
@@ -1282,7 +1504,10 @@ def main() -> int:
     p = sub.add_parser("build"); p.add_argument("modules", nargs="+")
     p = sub.add_parser("commit"); p.add_argument("-m", "--message", required=True); p.add_argument("--trailer")
     p = sub.add_parser("preflight"); p.add_argument("--full", action="store_true")
-    sub.add_parser("recheck")
+    p = sub.add_parser("recheck")
+    p.add_argument("--stale", action="store_true", help="only re-check missing, failing, or stale claims")
+    p.add_argument("--no-clean", action="store_true", help="reuse existing build outputs instead of deleting first")
+    p.add_argument("--workers", type=int, default=1, help="RAM-capped concurrent checker workers (default 1)")
     args = ap.parse_args()
     fn = {"status": cmd_status, "next": cmd_next, "heartbeat": cmd_heartbeat, "release": cmd_release,
           "scaffold": cmd_scaffold, "try": cmd_try, "search": cmd_search, "check": cmd_check,

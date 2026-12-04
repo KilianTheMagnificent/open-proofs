@@ -1,0 +1,91 @@
+{
+  "source_url": "https://oeis.org/A297895/a297895.txt",
+  "source_author": "Max A. Alekseyev",
+  "primary_paper": "https://arxiv.org/pdf/1801.05928",
+  "extracted_data_sha256": "b2246d4e5dc5610154ffe57215d4d073064dbb33e018fafb650acc9ef740977c",
+  "interval": [
+    8543,
+    54533
+  ],
+  "rows": 45991,
+  "chunk_size": 100,
+  "chunks_per_module": 100,
+  "modules": [
+    {
+      "module": "OpenProofs.Lib.SquareEgyptianData.Part001",
+      "file": "Part001.lean",
+      "start": 8543,
+      "end_exclusive": 18543,
+      "chunks": 100,
+      "root_theorem": "ae_cover_8543_18543",
+      "sha256": "9b174eb57f152e4bd54354327628d737a415b163ffc15a2332433c67491753ae"
+    },
+    {
+      "module": "OpenProofs.Lib.SquareEgyptianData.Part002",
+      "file": "Part002.lean",
+      "start": 18543,
+      "end_exclusive": 28543,
+      "chunks": 100,
+      "root_theorem": "ae_cover_18543_28543",
+      "sha256": "d885af1ede2fda656cef5156bb9ded941607c6d52968405e121ff9816bdab0f0"
+    },
+    {
+      "module": "OpenProofs.Lib.SquareEgyptianData.Part003",
+      "file": "Part003.lean",
+      "start": 28543,
+      "end_exclusive": 38543,
+      "chunks": 100,
+      "root_theorem": "ae_cover_28543_38543",
+      "sha256": "027fe1bfeb8694995242026f13ad30ea1ca8621a670bfebc49ab06425d58e12e"
+    },
+    {
+      "module": "OpenProofs.Lib.SquareEgyptianData.Part004",
+      "file": "Part004.lean",
+      "start": 38543,
+      "end_exclusive": 48543,
+      "chunks": 100,
+      "root_theorem": "ae_cover_38543_48543",
+      "sha256": "cb603e71f4aecf7b0965abca0717e577b40c8b70d47a75f8fd925e248efaafe7"
+    },
+    {
+      "module": "OpenProofs.Lib.SquareEgyptianData.Part005",
+      "file": "Part005.lean",
+      "start": 48543,
+      "end_exclusive": 54534,
+      "chunks": 60,
+      "root_theorem": "ae_cover_48543_54534",
+      "sha256": "046fca384497bdc49f6671847415fd0dca2934fcd4555d9d7f6e58ec6de4eab7"
+    }
+  ],
+  "verification": "All45991 finite certificates, the assembly and transformation/induction module compiled successfully through op build. The exact scaffold passed op try with zeroerrors andwarnings. Final acceptance is recorded by the full checker in ledger/results.json under the target id.",
+  "method": "Direct kernel decide+kernel, certified row predicate, finite interval combination, strong induction through four preserving transformations.",
+  "source_data_sha256": "b2246d4e5dc5610154ffe57215d4d073064dbb33e018fafb650acc9ef740977c",
+  "source_data_rows": 45991,
+  "generator": "work/goal-283-generate-square-data.py",
+  "retrieved_at": "2026-11-15",
+  "foundation_sha256": "8a825bf31ebd9c1f85460d1f2e18eaacefd4ad679f80d6e67a3499282c972b6a",
+  "updated_at": "2026-11-15T12:42:16.683436+00:00",
+  "target": "Erdos283.erdos_283.variants.alekseyev",
+  "local_validation": {
+    "foundation": "zero errors andwarnings",
+    "samples": [
+      {
+        "rows": 100,
+        "start": 8543,
+        "elapsed_seconds": 4.47
+      },
+      {
+        "rows": 100,
+        "start": 48943,
+        "elapsed_seconds": 4.65
+      }
+    ],
+    "transformations_and_induction": "zero errors andwarnings",
+    "full_data_build": "PASS",
+    "exact_result_try": "zero errors andwarnings;5.6s",
+    "decision_mode": "decide +kernel",
+    "all_generated_rows_round_trip_match": true
+  },
+  "assembly_sha256": "e4fda90983a9b7537cb1f82af5efe53c7112f5dc03e29c37ae5230b2fe2cdc93",
+  "generator_sha256": "7dd248faca83100f282724de310cedcf35c889dae35e30c51dd6abe007ca2526"
+}

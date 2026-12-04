@@ -96,7 +96,9 @@ def run_lean(only_case: str | None) -> list[dict]:
                 "ref_module": c["ref_module"],
                 "ref_theorem": c["ref_theorem"],
             }
-            rep = check.check_claim(claim, ROOT, clean=False)
+            # A real check stops after a lint failure without building the candidate; here the
+            # later layers still run so each case shows they catch the attack on their own too.
+            rep = check.check_claim(claim, ROOT, clean=False, build_after_lint_fail=True)
             problems = []
             for n in c.get("must_fail", []):
                 s = status(rep, n)

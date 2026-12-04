@@ -1,0 +1,5 @@
+# Attempt log: `Erdos141.erdos_141.variants.first_cases`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T06:59:49Z [agent] blocked: Substantive exact attempt: cases 3 through 6 verified from start 121174811, step 30, six primality proofs and 145 explicit gap factors. Local-certificate-to-consecutive-prime library checks and builds. Exact try2: zero errors, one remaining certificate gap for the published 93-digit ten-prime example, step 210. Eight predecessor factorizations incomplete; historical ECPP certificates unavailable. Python witnesses for all 1881 composites are diagnostic only: generated Lean gap proof hit unchanged 8GB cap. Saved reading, diagnostics, generator and unverified ten-gap source in work/goal-141-*. Next: obtain checked large-prime certificates and split gap checks into independent small modules. [work saved to work/attempts/Erdos141.erdos_141.variants.first_cases-496c45.lean; ./op begin restores it]

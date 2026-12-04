@@ -1,0 +1,11 @@
+# Hadamard matrices through order 668
+
+The two proposed proofs concern the least multiple of four at which a real Hadamard matrix fails to exist. They exhibit a matrix for every multiple of four from 0 through 668. Any failing order must therefore be at least 672. This proves both lower bounds in the pinned Wikipedia/Hadamard file.
+
+The order-668 construction is due to L. Alpöge, P. Voinov and S. Reynolds-Haertle, who announced matrices of twelve previously open orders on 12 August 2026. Ronan Egan, Ilias S. Kotsireas, Stephen London and Pádraig Ó Catháin independently verified and analyzed those matrices. Their October 2026 survey gives the bordered Goethals–Seidel array used here in Theorem 4. The input has four length-166 sign sequences. After normalization their sums are 2, 0, 0 and 0, and their combined periodic autocorrelation at each nonzero shift is −4. [Announcement](https://epoch.ai/frontiermath/open-problems/hadamard) · [Recent progress in the construction of Hadamard matrices](https://arxiv.org/abs/2610.27175)
+
+For smaller orders the mathematical ingredients are the classical Sylvester doubling, the two Paley constructions over finite fields, and the Goethals–Seidel construction. The local matrix atlas labels the order-436 and order-596 witnesses as Miyamoto constructions from Paley matrices of orders 108 and 148 respectively. For those two cases the supplied sign patterns were read directly from the atlas images. For the other exceptional odd indices, 22 locally supplied Goethals–Seidel quadruples give the sign patterns.
+
+Lean proves the Sylvester, Paley, Goethals–Seidel and bordered Goethals–Seidel constructions. Of the 84 odd indices up to 167, 59 use Paley over finite fields, 22 use unbordered quadruples, one uses the bordered quadruple, and two use the Miyamoto matrices from the atlas. For each quadruple, the kernel checks all nonzero cyclic shifts. It also checks the four normalized row sums for the bordered case. For each Miyamoto matrix, the kernel recomputes all entries of the Gram matrix in batches using exact integer arithmetic.
+
+The determinant identity follows by taking determinants of the Gram identity. Sylvester doubling covers the even indices, and the upstream empty-matrix lemma covers zero.

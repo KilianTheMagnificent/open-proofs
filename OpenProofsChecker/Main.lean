@@ -164,28 +164,82 @@ partial def walkAxioms (env : Environment) (c : Name) : StateM (NameSet × NameS
     -- under a sentinel name so the verdict fails loudly.
     modify fun (s, a) => (s, a.insert (`__missing_constant__ ++ c))
 
-/-- Replay one module's constants through the kernel on top of its imports
-(the same procedure as `leanchecker`'s `replayFromImports`). -/
-def replayModule (module : Name) : IO Unit := do
-  let mFile ← findOLean module
-  unless (← mFile.pathExists) do
-    throw <| IO.userError s!"object file '{mFile}' of module {module} does not exist"
-  let mut fnames := #[mFile]
-  let sFile := OLeanLevel.server.adjustFileName mFile
-  if (← sFile.pathExists) then
-    fnames := fnames.push sFile
-    let pFile := OLeanLevel.private.adjustFileName mFile
-    if (← pFile.pathExists) then
-      fnames := fnames.push pFile
-  let parts ← readModuleDataParts fnames
-  if h : parts.size = 0 then throw <| IO.userError "failed to read module data" else
-  let (mod, _) := parts[0]
-  let (_, s) ← importModulesCore mod.imports |>.run
-  let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
-  let mut newConstants := {}
-  for name in parts[parts.size-1].1.constNames, ci in parts[parts.size-1].1.constants do
-    newConstants := newConstants.insert name ci
-  discard <| env.replay newConstants
+/-- Return a freshly heap-allocated copy of `s` with no pointers into any `CompactedRegion`. -/
+def cloneStr (s : String) : String :=
+  s.foldl (fun acc c => acc.push c) ""
+
+/-- Return a freshly heap-allocated copy of `n` with no pointers into any `CompactedRegion`. -/
+def cloneName : Name → Name
+  | .anonymous => .anonymous
+  | .str p s => .str (cloneName p) (cloneStr s)
+  | .num p n => .num (cloneName p) n
+
+/-- Deep-copy a `CheckResult` so no string references point into a `CompactedRegion`. -/
+def cloneCheck (c : CheckResult) : CheckResult :=
+  { name := cloneStr c.name, ok := c.ok, detail := cloneStr c.detail }
+
+/-- Create a replay environment from trusted imports and free its compacted regions when done.
+`act` must not return any references to imported objects. -/
+@[noinline]
+unsafe def withReplayEnv {α : Type} (imports : Array Import) (act : Environment → IO α) : IO α := do
+  let (_, s) ← importModulesCore imports |>.run
+  let env ← finalizeImport s imports {} 0 false false (isModule := true)
+  try act env finally env.freeRegions
+
+/-- Replay all candidate modules in topological order using a single import of their
+trusted (non-candidate) dependencies, freeing compacted regions when done. -/
+@[noinline]
+unsafe def replayCandidates (candidatesTopo : Array Name) : IO (Array String) := do
+  if candidatesTopo.isEmpty then
+    return #[]
+  let mut candSet : NameSet := {}
+  for m in candidatesTopo do
+    candSet := candSet.insert m
+  let mut trustedImports : Array Import := #[]
+  let mut seenTrusted : Std.HashSet (Name × Bool × Bool × Bool) := {}
+  let mut candConsts : Array (Name × Std.HashMap Name ConstantInfo) := #[]
+  let mut errs : Array String := #[]
+  for m in candidatesTopo do
+    try
+      let mFile ← findOLean m
+      unless (← mFile.pathExists) do
+        throw <| IO.userError s!"object file '{mFile}' of module {m} does not exist"
+      let mut fnames := #[mFile]
+      let sFile := OLeanLevel.server.adjustFileName mFile
+      if (← sFile.pathExists) then
+        fnames := fnames.push sFile
+        let pFile := OLeanLevel.private.adjustFileName mFile
+        if (← pFile.pathExists) then
+          fnames := fnames.push pFile
+      let parts ← readModuleDataParts fnames
+      if h : parts.size = 0 then
+        throw <| IO.userError "failed to read module data"
+      else
+        for (partMod, _) in parts do
+          for imp in partMod.imports do
+            if !candSet.contains imp.module then
+              let key := (imp.module, imp.isExported, imp.isMeta, imp.importAll)
+              if !seenTrusted.contains key then
+                seenTrusted := seenTrusted.insert key
+                trustedImports := trustedImports.push imp
+        let mut newConstants : Std.HashMap Name ConstantInfo := {}
+        for name in parts[parts.size-1].1.constNames, ci in parts[parts.size-1].1.constants do
+          newConstants := newConstants.insert name ci
+        candConsts := candConsts.push (m, newConstants)
+    catch e =>
+      errs := errs.push (cloneStr s!"{m}: {e}")
+  if !candConsts.isEmpty then
+    let replayErrs ← withReplayEnv trustedImports fun baseEnv => do
+      let mut curEnv := baseEnv
+      let mut stepErrs : Array String := #[]
+      for (m, newConstants) in candConsts do
+        try
+          curEnv ← curEnv.replay newConstants
+        catch e =>
+          stepErrs := stepErrs.push (cloneStr s!"{m}: {e}")
+      return stepErrs
+    errs := errs ++ replayErrs
+  return errs
 
 /-- Strip the private-name prefix, if any. -/
 def userName (n : Name) : Name := (privateToUserName? n).getD n
@@ -227,26 +281,17 @@ def jsonOfChecks (args : Args) (checks : Array CheckResult) (axioms : Array Name
     ("checks", toJson checks)
   ]
 
-def run (args : Args) : IO UInt32 := do
-  let sysroot ← findSysroot
-  initSearchPath sysroot
-  let root ← IO.currentDir
+inductive InspectOutcome where
+  | earlyFail (checks : Array CheckResult)
+  | done (checks : Array CheckResult) (axioms : Array Name) (refAxioms : Array Name)
+      (candidates : Array Name) (candidatesTopo : Array Name) (identity : String)
+
+/-- Run all environment-inspection checks and return freshly heap-cloned results so
+`env.freeRegions` can safely unmap all imported compacted regions before kernel replay. -/
+@[noinline]
+def inspectEnv (root sysroot : System.FilePath) (args : Args) (env : Environment) :
+    IO InspectOutcome := do
   let mut checks : Array CheckResult := #[]
-  let fail (checks : Array CheckResult) (name detail : String) : IO UInt32 := do
-    let checks := checks.push { name, ok := false, detail }
-    IO.println (jsonOfChecks args checks #[] #[]).compress
-    return 1
-  if args.module.isAnonymous || args.thm.isAnonymous || args.refModule.isAnonymous ||
-      args.refThm.isAnonymous then
-    return ← fail checks "arguments" "need --module, --theorem, --ref-module, --ref-theorem"
-  unless args.refKind == "upstream" || args.refKind == "variant" do
-    return ← fail checks "arguments" "--ref-kind must be `upstream` or `variant`"
-  -- Load the environment: the result module and the reference module, all data, and
-  -- no extension import hooks (`loadExts := false`), so no imported code runs.
-  let env ← try
-      importModules #[{ module := args.module }, { module := args.refModule }] {}
-        (trustLevel := 0) (loadExts := false) (level := .private)
-    catch e => return ← fail checks "load" s!"failed to import modules: {e}"
   -- Classify every loaded module by origin.
   let mut origins : Std.HashMap Name Origin := {}
   for m in env.header.moduleNames do
@@ -267,7 +312,9 @@ def run (args : Args) : IO UInt32 := do
         (`FormalConjectures).isPrefixOf args.refModule
     | _ => refOrigin == .candidate && (`OpenProofs.Statements).isPrefixOf args.refModule
   let some refCi := env.find? args.refThm
-    | return ← fail checks "ref_trusted" s!"reference {args.refThm} not found"
+    | return .earlyFail ((checks.push {
+        name := "ref_trusted", ok := false,
+        detail := s!"reference {args.refThm} not found" }).map cloneCheck)
   let refInModule := modOf args.refThm == some args.refModule
   let refIsThm := match refCi with | .thmInfo _ => true | _ => false
   checks := checks.push {
@@ -276,7 +323,9 @@ def run (args : Args) : IO UInt32 := do
       is theorem: {refIsThm}" }
   -- Claimed theorem.
   let some ci := env.find? args.thm
-    | return ← fail checks "theorem_found" s!"theorem {args.thm} not found"
+    | return .earlyFail ((checks.push {
+        name := "theorem_found", ok := false,
+        detail := s!"theorem {args.thm} not found" }).map cloneCheck)
   let inModule := modOf args.thm == some args.module
   let isThm := match ci with | .thmInfo _ => true | _ => false
   let modCandidate := isCandidate args.module
@@ -337,7 +386,8 @@ def run (args : Args) : IO UInt32 := do
             (a.toString.splitOn "_native").length > 1) then " (native evaluation)" else "") }
   -- Candidate modules in the closure of the result module.
   let closure := importClosure env args.module
-  let candidates := (closure.toArray.filter isCandidate).qsort Name.lt
+  let candidatesTopo := env.header.moduleNames.filter fun m => closure.contains m && isCandidate m
+  let candidates := candidatesTopo.qsort Name.lt
   let badImports := candidates.filter fun m =>
     (`OpenProofs.Statements).isPrefixOf m || (`OpenProofsChecker).isPrefixOf m
   checks := checks.push {
@@ -394,14 +444,41 @@ def run (args : Args) : IO UInt32 := do
     name := "candidate_decls", ok := problems.isEmpty,
     detail := if problems.isEmpty then "no forbidden declarations"
       else String.intercalate "; " (problems.toList.take 20) }
-  -- Kernel replay of every candidate module in the closure.
+  return .done (checks.map cloneCheck) (axioms.map cloneName) (refAxioms.map cloneName)
+    (candidates.map cloneName) (candidatesTopo.map cloneName) (cloneStr identity)
+
+unsafe def run (args : Args) : IO UInt32 := do
+  let sysroot ← findSysroot
+  initSearchPath sysroot
+  let root ← IO.currentDir
+  let fail (checks : Array CheckResult) (name detail : String) : IO UInt32 := do
+    let checks := checks.push { name, ok := false, detail }
+    IO.println (jsonOfChecks args checks #[] #[]).compress
+    return 1
+  if args.module.isAnonymous || args.thm.isAnonymous || args.refModule.isAnonymous ||
+      args.refThm.isAnonymous then
+    return ← fail #[] "arguments" "need --module, --theorem, --ref-module, --ref-theorem"
+  unless args.refKind == "upstream" || args.refKind == "variant" do
+    return ← fail #[] "arguments" "--ref-kind must be `upstream` or `variant`"
+  -- Stage 1: Load the result and reference modules (no extension import hooks),
+  -- inspect them, and immediately free the imported compacted regions before replay.
+  let outcome ← try
+      Lean.withImportModules #[{ module := args.module }, { module := args.refModule }] {}
+        (inspectEnv root sysroot args) (trustLevel := 0)
+    catch e => return ← fail #[] "load" s!"failed to import modules: {e}"
+  let (checks, axioms, refAxioms, candidates, candidatesTopo, identity) ← match outcome with
+    | .earlyFail checks =>
+      IO.println (jsonOfChecks args checks #[] #[]).compress
+      return 1
+    | .done checks axioms refAxioms candidates candidatesTopo identity =>
+      pure (checks, axioms, refAxioms, candidates, candidatesTopo, identity)
+  -- Stage 2: Kernel replay of every candidate module in topological order using a single
+  -- trusted-only environment import (so peak memory stays O(1) in candidate module count).
+  let mut checks := checks
   if args.noReplay then
     checks := checks.push { name := "kernel_replay", ok := false, detail := "skipped (--no-replay)" }
   else
-    let mut replayErrs : Array String := #[]
-    for m in candidates do
-      try replayModule m
-      catch e => replayErrs := replayErrs.push s!"{m}: {e}"
+    let replayErrs ← replayCandidates candidatesTopo
     checks := checks.push {
       name := "kernel_replay", ok := replayErrs.isEmpty,
       detail := if replayErrs.isEmpty then s!"replayed {candidates.size} candidate module(s)"
@@ -412,7 +489,7 @@ def run (args : Args) : IO UInt32 := do
 
 end OpenProofsChecker
 
-def main (argv : List String) : IO UInt32 := do
+unsafe def main (argv : List String) : IO UInt32 := do
   match OpenProofsChecker.parseArgs argv {} with
   | .error e =>
     IO.eprintln s!"opcheck: {e}"

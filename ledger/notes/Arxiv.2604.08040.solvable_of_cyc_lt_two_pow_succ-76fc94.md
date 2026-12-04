@@ -1,0 +1,5 @@
+# Attempt log: `Arxiv.«2604.08040».solvable_of_cyc_lt_two_pow_succ`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T02:35:04Z [agent] failed: Read Theorem 4.2 and searched Solvable, ZGroup, Nilpotent and cyclic-subgroup counting declarations. The library supplies solvability via normal extensions and cyclic Sylow/commutator structure, but no implication from cyc(G)<2^(t+1) to those hypotheses. The stronger upstream solvable_of_cyc_lt would imply this numerically, but its proof is a placeholder and is not a permitted dependency. Likewise nilpotent_of_cyc_lt is unproved and has a stricter numerical hypothesis for t>=2. Missing ingredient is a cyclic-subgroup counting/structure theorem; next attempt should port the paper argument or audit the external proof dependencies before using any derived corollary. No counterexample or formalization defect found. [work saved to work/attempts/Arxiv.2604.08040.solvable_of_cyc_lt_two_pow_succ-76fc94.lean; ./op begin restores it]

@@ -5,8 +5,8 @@ description: Start or resume the open-proofs proving loop with parallel prover s
 
 # startup: run the open-proofs loop (Claude Code accelerator)
 
-This skill is an accelerator for AGENTS.md "Startup". It must not ask the user anything. If any
-step below is impossible in this session, fall back to the sequential loop in AGENTS.md.
+This skill is an accelerator for AGENTS.md "Startup". Run it without stopping to ask; if a step
+isn't possible in this session, use the sequential loop in AGENTS.md instead.
 
 ## 0. Parameters
 
@@ -16,12 +16,13 @@ is empty), `model=M`, `mode=subagents|sequential|swarm`. Defaults come from `./o
 ```bash
 ./op config --get provers         # default 3
 ./op config --get budget_targets  # default 0 (unlimited)
-./op config --get prover_model    # default empty = inherit this session's model
+./op config --get prover_model    # default opus (matches .claude/agents/prover.md)
+./op config --get max_budget_usd  # default 25.0 per headless swarm worker
 ```
 
 Default mode: `subagents`. A `prover_model` value is passed to the Agent tool's `model`
-parameter only if it is one of the aliases that tool accepts (for example `sonnet`, `opus`,
-`haiku`); otherwise omit `model` (the prover inherits this session's model), or use
+parameter only if it is one of the aliases that tool accepts (`opus`, `sonnet`, `haiku`,
+`fable`); otherwise omit `model` (the prover runs on `opus`, set in `.claude/agents/prover.md`), or use
 `mode=swarm`, which passes any model id to the configured CLI.
 
 ## 1. Preflight (stop on failure)
@@ -32,8 +33,7 @@ parameter only if it is one of the aliases that tool accepts (for example `sonne
 ./op branch            # moves off main onto task/loop-<date> if needed
 ```
 
-If preflight fails: do not prove anything; add a dated line to `docs/TODO.md` with the failure
-and stop. If `./op status` shows fewer than `2 × provers` pending targets, run `./op refill`.
+If preflight fails, proofs won't be trustworthy: note the failure in `docs/TODO.md` and stop. If `./op status` shows fewer than `2 × provers` pending targets, run `./op refill`.
 
 ## 2. Loop (mode=subagents)
 
@@ -60,12 +60,8 @@ Repeat until the budget is spent, `./op begin`-style claims report an empty queu
   background and report its log (`work/swarm/`). It launches headless workers of the configured
   agent CLI (`op.config.json`).
 
-## 3. Wrap up (always)
+## 3. Wrap up
 
-```bash
-./op status
-```
-
-Append a dated summary to `docs/TODO.md` (targets attempted, PASS results, give-ups with
-reasons, anything blocking), then `./op commit -m "Loop summary <date>"`. Never push, never
-open PRs or issues, never post anything. Report: targets attempted, PASS results, the branch.
+Run `./op status`, add a short dated note to `docs/TODO.md` (what passed, what was given up and
+why), `./op commit -m "Loop summary <date>"`, and report the results and the branch. Anything
+meant for upstream goes in `outbox/` for the owner to send.

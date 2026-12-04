@@ -1,0 +1,99 @@
+{
+  "repository": "Shashi456/erdos-formalizations",
+  "commit": "286f856aa3fc08957b80950fd18a45aab8d045ea",
+  "source_path": "Erdos/P283/Proof_flat.lean",
+  "source_url": "https://github.com/Shashi456/erdos-formalizations/blob/286f856aa3fc08957b80950fd18a45aab8d045ea/Erdos/P283/Proof_flat.lean",
+  "source_git_blob_sha": "4d9924d1d816d268b7c391b47bf7e982bbefb7ba",
+  "license": "Apache-2.0",
+  "license_git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "namespace": "OpenProofs.Lib.P283Imported",
+  "modules": [
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle01",
+      "source_start_line": 17,
+      "source_end_line": 1632
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle02",
+      "source_start_line": 1633,
+      "source_end_line": 2214
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle03",
+      "source_start_line": 2215,
+      "source_end_line": 2383
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle04",
+      "source_start_line": 2384,
+      "source_end_line": 3266
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle05",
+      "source_start_line": 3267,
+      "source_end_line": 3421
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle06",
+      "source_start_line": 3422,
+      "source_end_line": 4136
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle07",
+      "source_start_line": 4137,
+      "source_end_line": 4234
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle08",
+      "source_start_line": 4235,
+      "source_end_line": 5017
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle09",
+      "source_start_line": 5018,
+      "source_end_line": 5541
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle10",
+      "source_start_line": 5542,
+      "source_end_line": 5839
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle11",
+      "source_start_line": 5840,
+      "source_end_line": 6585
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle12",
+      "source_start_line": 6586,
+      "source_end_line": 9908
+    },
+    {
+      "module": "OpenProofs.Lib.P283Imported.Bundle13",
+      "source_start_line": 9910,
+      "source_end_line": 10865
+    }
+  ],
+  "compatibility_repairs": [
+    {
+      "file": "Bundle04.lean",
+      "change": "Explicitly unfold Function.comp_def at three simplification sites."
+    },
+    {
+      "file": "Bundle12.lean",
+      "change": "Use simpa only with the established finite-sum identity, preserving division form."
+    },
+    {
+      "files": [
+        "Bundle01.lean",
+        "Bundle02.lean"
+      ],
+      "change": "Mark recursive intGcdFin and deltaTerms definitions noncomputable so their proof-only use does not produce executable recursive compiler helpers."
+    },
+    {
+      "file": "Bundle13.lean",
+      "change": "Keep one module docstring, use push Not in two places, and use have for the proof-valued principal-ideal instance. The later negative-leading case is excluded."
+    }
+  ],
+  "upstream_root_notice": "No NOTICE file in the pinned repository root listing."
+}

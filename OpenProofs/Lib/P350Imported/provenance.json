@@ -1,0 +1,24 @@
+{
+  "repository": "XC0R/formal-conjectures",
+  "commit": "ba788c9124b563bce98a3413d474b3a2731fd0af",
+  "path": "FormalConjectures/ErdosProblems/350.lean",
+  "source_git_blob": "51595d98cca642ea78104d814f19702a718e1023",
+  "source_sha256": "8d6fc45615c346bdf2b83181a6e621606dc2d911bb48951fcac5eb98ab03c528",
+  "license": "Apache-2.0",
+  "license_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "notice": "None in pinned root listing",
+  "adapted_parts": [
+    "Abel-summation helper over real numbers",
+    "Subset-sum counting bound",
+    "Finite ordered enumeration and distinctness transport"
+  ],
+  "new_parts": [
+    "Negative-power convexity and tangent inequality",
+    "Real-power sum comparison",
+    "Geometric-series upper bound",
+    "Exact positive-exponent finite-set wrapper and exponent-one specialization"
+  ],
+  "installed_file": "OpenProofs/Lib/ReciprocalPowerComparison.lean",
+  "installed_sha256": "e3e1fbf83ccd2d34f2de2763cde4ca384ac083d64daecfae07e8c7b718a20290"
+}

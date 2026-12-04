@@ -1,0 +1,5 @@
+# Attempt log: `Erdos210.erdos_210.variants.csima_sawyer`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T08:27:30Z [agent] blocked: Substantive exact attempt: OrdinaryLineRanks.ol_csima_from_rank proves the 6n/13 counting inequality using the checked incidence library. Clean local helper check and build; exact try1 has zero errors and one explicit gap. Read all of Lenchner 2007, including Theorem11 and Lemmas4-10. Missing: construct geometric attachment rank with index>=3 outside order2, total rank<=4m, and separation of order2/rank0 points for n>=8 via the seven-line exceptional configuration argument. Projective triangular-cell geometry is not formalized. All verified counting steps and exact attempt saved; no acceptance or general bound claimed. Next: formalize the explicit seven-point integer witness and use the already checked seven-point lower bound. [work saved to work/attempts/Erdos210.erdos_210.variants.csima_sawyer-fe6ecf.lean; ./op begin restores it]

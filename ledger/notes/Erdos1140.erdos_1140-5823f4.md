@@ -1,0 +1,5 @@
+# Attempt log: `Erdos1140.erdos_1140`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T05:28:22Z [agent] blocked: Substantive exact attempt archived. Verified prime/even cases, generic prime-divisor and residue bounds, mod3/5/7 restrictions, the scaled even-square statement used in Epure-Gica Theorem4.1, and exhaustive kernel classification below200. Exact main reduces finiteness to uniqueness of two exceptions greater than199 with those necessary conditions; try1 has zero errors and one unresolved equality (plus a harmless duplicate-docstring warning). The global class-number-two classification and Mollin-Williams exceptional case are missing. See work/goal-1140-profile.lean, work/goal-1140-profile-try1.log, work/goal-1140-main-exact-try1.log and work/goal-1140-reading.json. Finite checks and congruences alone do not prove finiteness. Next: formalize the quadratic-field class-number bridge and classification; no full checker acceptance claimed. [work saved to work/attempts/Erdos1140.erdos_1140-5823f4.lean; ./op begin restores it]

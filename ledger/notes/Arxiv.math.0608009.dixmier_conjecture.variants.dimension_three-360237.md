@@ -1,0 +1,5 @@
+# Attempt log: `Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_three`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T03:11:14Z [agent] failed: The fixed-three-dimensional claim has the same missing Weyl endomorphism construction identified in the base dixmier_conjecture note. Checked source G has determinant one and the concrete collision (1,0,1) versus (0,3,-71), with upstream proofs. Neither the target for general n nor jacobian_implication can be used: both are unproved. A direct inverse-Jacobian lift followed by the polynomial-module evaluation invariant would suffice here and avoid general dimension padding. Current local Weyl API stops at generators and commutation relations; implement the commuting polynomial embedding, lift, and representation in reusable OpenProofs helpers before retrying. [work saved to work/attempts/Arxiv.math.0608009.dixmier_conjecture.variants.dimension_three-360237.lean; ./op begin restores it]

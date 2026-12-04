@@ -1,0 +1,79 @@
+{
+  "source_url": "https://github.com/plby/lean-proofs/blob/main/src/v4.29.1/ErdosProblems/Erdos214.lean",
+  "source_blob": "fc5f640f5e9afca68c3c14aed8894a2d09f6d3ac",
+  "formal_authors": [
+    "Aristotle",
+    "Wouter van Doorn"
+  ],
+  "mathematical_source": "Rozalia Juhasz, Ramsey type theorems in the plane,1979",
+  "prior_layout_commit": "5dc2f4d",
+  "archived_original_sha256": {
+    "OpenProofs/Lib/Juhasz214Imported/Part00.lean": "c2461635094598e8bf9290910b209610bcb860f63b4c3b270730167b433307a7",
+    "OpenProofs/Lib/Juhasz214Imported/Part01.lean": "3fc876a2a6120462bfb3b44ae66a930ff669cc41b1c8f4f189978a0a9be9819d",
+    "OpenProofs/Lib/Juhasz214Imported/Part02.lean": "b0e09acf2342015ee7ec76b86934ff485e12474148488a3b96a76c575a30abf8",
+    "OpenProofs/Lib/Juhasz214Imported/Part03.lean": "38aef8236289ec4f1b02c59a7717df8648b3f869169f40b34134c68a5cd838fe",
+    "OpenProofs/Lib/Juhasz214Imported/Part04.lean": "0b9318561eec913dc7e11764c995a4865cdcba54818a9f2f75b9ca9f41186f4b",
+    "OpenProofs/Lib/Juhasz214Imported/Part05.lean": "63c1c94a2736d6e7207df0a7f8c8cfb25795a98c097c48df5657a8bcf2828cc8",
+    "OpenProofs/Lib/Juhasz214Imported/Part06.lean": "e39c5bc569e5eac2335f9ee042e21ae85f9162c9e1617b56fbb91118734e0026",
+    "OpenProofs/Lib/Juhasz214Imported/Part07.lean": "8988d460f3b0662309d8f98e1c1a051ad8915ed03b2652ecbd476cd01102f981",
+    "OpenProofs/Lib/Juhasz214Imported/Part08.lean": "bc9621958013887c5330bfe5e10061129bca24c9f4d049b8ec7d88bd80e95e32",
+    "OpenProofs/Lib/Juhasz214Imported/Part09.lean": "c4d7364a5bd3352663dca012fa7f803d783337abeb56e187061221fd4d085fb8",
+    "OpenProofs/Lib/Juhasz214Imported/Part10.lean": "e4ab782555d59699daa28a88b2ba3318938cc20cf9e67ff1fd962427a661f3e6",
+    "OpenProofs/Lib/Juhasz214Imported/Part11.lean": "e5f76de96f4063210a3d1d786b1f68dc8334aff8f5303cb0b12fe79695e27446",
+    "OpenProofs/Lib/Juhasz214Imported/Part12.lean": "02f928e5fa5a3447d1c6c23aa9a85b58a5606f9dbfe88421ef74e1a0960a71df",
+    "OpenProofs/Lib/Juhasz214Imported/Part13.lean": "1020bd6b69c334ff723c826eeda9b5fa50d1028cf1ef2ba9dfe11b95c10684a6",
+    "OpenProofs/Lib/RedCopyThreshold.lean": "33f155e5274bbab317ff911281455e5d74945d29b650e86618c2a4170b905b6a",
+    "OpenProofs/Lib/FiniteEuclideanCongruence.lean": "54f9dc69aeeda4546e8e0b65bfb0a29e55221a4029c3212465d2a71429d3429a",
+    "OpenProofs/Lib/CsizmadiaTothConfiguration.lean": "07e5369943980d4be3d77d1f80be28733feb401ca5ffb68832a4be513023deeb",
+    "OpenProofs/Lib/JuhaszRedCopies.lean": "7cf4ca45a644464c8dc5f48e41c2fa6f79f678301f3a9deee8f50a554f10d60c"
+  },
+  "bundle_inputs": {
+    "Bundle00": [
+      "Part00",
+      "Part01",
+      "Part02",
+      "Part03",
+      "Part04"
+    ],
+    "Bundle01": [
+      "Part05",
+      "Part06",
+      "Part07",
+      "Part08",
+      "Part09"
+    ],
+    "Bundle02": [
+      "Part10",
+      "Part11",
+      "Part12",
+      "Part13"
+    ],
+    "JuhaszRedCopies": [
+      "RedCopyThreshold",
+      "FiniteEuclideanCongruence",
+      "CsizmadiaTothConfiguration",
+      "JuhaszRedCopies"
+    ]
+  },
+  "consolidation_changes": [
+    "Remove imports internal to each combined file; retain source namespace and section scopes.",
+    "Replace three redundant function-conversion proof adapters by exact htri now that the definitions share a module.",
+    "Convert extra module docstrings in the combined bridge to ordinary comments."
+  ],
+  "layout_sha256": {
+    "OpenProofs/Lib/Juhasz214Imported/Bundle00.lean": "aaef9af26a5db45228638e6b9fb83264eab9b9f969b5ebbf7e2b34b622cd7ef2",
+    "OpenProofs/Lib/Juhasz214Imported/Bundle01.lean": "f29f3c2b6e497d7618656cd894927bbf536c9d14474cd475f092cf76f2965b22",
+    "OpenProofs/Lib/Juhasz214Imported/Bundle02.lean": "7930e656b899b201323a0273c608f0d4f54bc63734ca475d3c0551998930d8ff",
+    "OpenProofs/Lib/JuhaszRedCopies.lean": "c4b57cce541f6a5cb60de66627512f0651cfcd12386af875b2ea1baf95a6b494"
+  },
+  "reason": "Initial19-module egmrss closure passed local checks but opcheck terminated with exit137 before a JSON verdict. The new expected closure has5 candidate modules; full verification remains required.",
+  "full_verification": {
+    "target": "Erdos214.erdos_214.variants.egmrss",
+    "verdict": "PASS",
+    "checked_at": "2026-11-15T09:21:42Z",
+    "commit": "15f6bfb",
+    "layers_pass": 5,
+    "both_kernel_replays": true,
+    "candidate_modules": 5
+  }
+}

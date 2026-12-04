@@ -1,0 +1,5 @@
+# Attempt log: `Arxiv.«math.0608009».dixmier_conjecture.variants.dimension_ge_three`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T03:09:29Z [agent] failed: Inspected the exact n>=3 statement and searched the WeylAlgebra API for lift/rename/map/tensor/injectivity machinery: none exists locally. The n=3 non-surjective endomorphism is not yet constructed (see this sessions dixmier_conjecture attempt note). General n additionally needs identity padding of canonical pairs; setting extra Weyl generators to zero is invalid because their commutator equals one. Suggested route is a uniform inverse-Jacobian lift of G on the first three positions with identity on the rest, plus the polynomial-module collision invariant described in the base target note. No trusted theorem currently supplies either step; no counterexample to the formal statement found. [work saved to work/attempts/Arxiv.math.0608009.dixmier_conjecture.variants.dimension_ge_three-138617.lean; ./op begin restores it]

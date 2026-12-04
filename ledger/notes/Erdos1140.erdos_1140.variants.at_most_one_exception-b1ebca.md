@@ -1,0 +1,5 @@
+# Attempt log: `Erdos1140.erdos_1140.variants.at_most_one_exception`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T05:28:58Z [agent] blocked: Exact stronger variant substantively attempted. All eight known values and every case below200 are kernel checked; any exception is greater than199, prime, odd, congruent1 mod3, congruent1 or4 mod5, and congruent3/5/6 mod7. Verified the scaled even-square representation for n congruent1 mod4 used by Epure-Gica Theorem4.1. Exact candidate try1 has zero errors and exactly one unresolved equality between two such exceptions. The missing step is global quadratic-field class-number classification plus the Mollin-Williams at-most-one result, not a finite-range or congruence calculation. See work/goal-1140-exception-exact-try1.log and work/goal-1140-reading.json. The paper theorem agrees with the upstream statement despite an abstract typo; no misformalization claimed. No full acceptance claimed. [work saved to work/attempts/Erdos1140.erdos_1140.variants.at_most_one_exception-b1ebca.lean; ./op begin restores it]

@@ -1,6 +1,6 @@
 # Possible misformalization: Erdős 409 (`Erdos409.erdos_409.parts.i`, `Erdos409.erdos_409.variants.sigma`)
 
-Status: draft for the owner. Nothing has been filed or sent.
+Status: **SUPERSEDED — DO NOT FILE.** `erdos_409.parts.i` was already reported upstream in `#7434`, and `erdos_409.variants.sigma` was included in the consolidated issue [`#7590`](https://github.com/google-deepmind/formal-conjectures/issues/7590) (`outbox/issue-value-answers-ignore-parameter.md`). Kept here only as an archival note.
 
 - Upstream: google-deepmind/formal-conjectures at `96343eeb5990ff13735e728cd0195eff0156a3bb`, `FormalConjectures/ErdosProblems/409.lean`
 - Informal source: https://www.erdosproblems.com/409

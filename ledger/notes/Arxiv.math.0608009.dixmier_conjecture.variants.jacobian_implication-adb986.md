@@ -1,0 +1,5 @@
+# Attempt log: `Arxiv.«math.0608009».dixmier_conjecture.variants.jacobian_implication`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T03:13:14Z [agent] failed: Read the exact DC_n -> JC_n statement and investigated FreeAlgebra.lift and RingQuot.liftAlgHom as the available construction tools. No Weyl-specific polynomial embedding, lift, or differential-operator representation is present. A generic proof needs a constant-Jacobian polynomial map to induce a Weyl endomorphism and then recover polynomial inverse coordinates from surjectivity; a concrete point-collision argument alone would not prove the full Jacobian conclusion here. The n=0 case is easy, but the exact quantified target includes n=1 and n=2, so the higher-dimensional counterexample cannot discharge it. Next attempt should first establish the generic inverse-Jacobian Weyl lift and its action on the polynomial module. See the base Dixmier note for a route avoiding a full PBW formalization. [work saved to work/attempts/Arxiv.math.0608009.dixmier_conjecture.variants.jacobian_implication-adb986.lean; ./op begin restores it]

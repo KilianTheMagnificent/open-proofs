@@ -1,0 +1,5 @@
+# Attempt log: `Erdos21.erdos_21.variants.small_values`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T08:14:58Z [agent] blocked: Exact attempt checked with zero errors and one remaining gap. Complete locally checked libraries prove f1=1, f2=3, f3=6, f4=9 and 12<=f5<=13. All finite witness certificates pass; five-set witness split into eighteen minimum-vertex cases to stay within memory cap. Twelve-edge counterexample reduced to15..21 support vertices, degrees2..4. Remaining gap is exclusion/classification of these families: Barat Section6.2 uses extensive nauty searches for15..20 vertices and uniqueness of a pairwise-balanced design for21. No kernel certificates or replacement proof established. No full acceptance check attempted. Preserve both new helper libraries; see work/goal-21-reading.json and work/goal-21-small-exact-try1.log. [work saved to work/attempts/Erdos21.erdos_21.variants.small_values-885355.lean; ./op begin restores it]

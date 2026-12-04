@@ -1,0 +1,5 @@
+# Attempt log: `Arxiv.«0805.3777».isMaxRank_two`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T01:45:07Z [agent] failed: Read the upstream Atkinson-Stephens/Jaja maximal-rank statement and searched the local declaration index for cprank, CPRankMax, tensor-rank and matrix-pencil normal forms. Holor currently supplies sum/product rules and the product-of-dimensions bound; no checked pencil classification was found. Decomposing the two matrix slices gives at best 2*m, insufficient in the essential m <= n < 2*m range where the goal is m + floor(n/2). For n >= 2*m a flattening witness could attain 2*m, but that is only a special case. Stuck on the uniform sharp upper bound and matching witness for singular pencils; next develop Kronecker-block rank/decomposition lemmas and a Holor transport bridge. No candidate proof or false-statement evidence. [work saved to work/attempts/Arxiv.0805.3777.isMaxRank_two-b67883.lean; ./op begin restores it]

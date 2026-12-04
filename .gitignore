@@ -8,3 +8,5 @@ OpenProofs/Adversarial/
 OpenProofs/Statements/AdvFixture*.lean
 OpenProofs/Lib/AdvLib*.lean
 .claude/settings.local.json
+.env
+.env.*

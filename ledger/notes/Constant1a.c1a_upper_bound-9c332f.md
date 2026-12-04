@@ -1,0 +1,6 @@
+# Attempt log: `Constant1a.c1a_upper_bound`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-10-30T16:32:04Z [agent] checker FAIL: FAIL  Constant1a.c1a_upper_bound  axioms=['propext', 'Classical.choice', 'Quot.sound']  identity=syntactic  failed=['opcheck']
+- 2026-10-30T16:42:37Z [agent] proved: The integer heights sum to 99999944. Their squared polynomial has every coefficient at most 250478430454, certified by evaluation in base 2^56, proved base-encoding injectivity, and compositional tree certificates. Exact box-convolution geometry gives the continuous supremum bound and a rational inequality closes the upstream statement. The data derive from togethercomputer/EinsteinArena-new-SOTA at c388c6f7408c886311940896713339a1a70c2394, first-autocorrelation/solutions/ours_2026.json, SHA256 6cc34889cb40a4e2579c078b08c39d71fd29f07ab7f14f2417f770038e9c0caf. External computations only proposed the integer data; Lean proves all claims. The first full check rejected compiler-generated partial helpers; explicit noncomputable recursors replace those definitions without changing any checker rule. The unrelated upstream lower bound remains unfinished.

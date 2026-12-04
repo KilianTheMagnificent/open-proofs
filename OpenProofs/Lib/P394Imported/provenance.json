@@ -1,0 +1,1260 @@
+{
+  "repo": "williamjblair/lean-proofs",
+  "source_commit": "4f915a323443bfb1709a6805a013812016dca88a",
+  "source_root": "starfleet/erdos-394/Research",
+  "source_toolchain": "leanprover/lean4:v4.31.0",
+  "source_mathlib": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+  "license": "MIT",
+  "license_blob": "38e9c1da6e57a68e7503fc9a527975bd52a778d9",
+  "license_note": "Root license includes third-party notice for Erdos154; that file is not in this closure. No separate root NOTICE file.",
+  "adaptations": [
+    "Research namespace/imports renamed OpenProofs.Lib.P394Imported",
+    "Per-file attribution/adaptation notice added",
+    "Three SymmetricTail comments changed partial sum to truncated sum for raw-text lint"
+  ],
+  "installed_targets": [
+    "Erdos394.erdos_394.parts.i",
+    "Erdos394.erdos_394.parts.ii"
+  ],
+  "source_files": [
+    {
+      "name": "BadUnitPrimeSieve.lean",
+      "sha": "4c64d320dbb9bf27eb1dd7765934d4297e98aec6",
+      "size": 5970,
+      "source_sha256": "9f154e9609e66c02f954e3a96dfe370564689cdd58e7ac4976b2fc4f8e6df01c"
+    },
+    {
+      "name": "BasisZonotopeCount.lean",
+      "sha": "84b5a48c874c592888ab2865ef3684b63659d7ff",
+      "size": 9277,
+      "source_sha256": "f674c5b5c40a22b00ef77cc34729181684e11fee9f94d4c55583b54b7e078d4c"
+    },
+    {
+      "name": "Bonferroni.lean",
+      "sha": "b5b4807eb06e78cec76fbe794e8e7b27996be3e7",
+      "size": 2709,
+      "source_sha256": "411ba5b4ec2348983dcbc8edbe741acb03aa73bf26230cf11d5745e6aaf9a8b0"
+    },
+    {
+      "name": "CRT.lean",
+      "sha": "6d1b0faff2ca037bbb26591926d3f7dd71101827",
+      "size": 2189,
+      "source_sha256": "b5899158da2d1a325003d11a5c6e7f4f3f306334f6346fe9bba42a45a7ed0dda"
+    },
+    {
+      "name": "CardMediumDecomposition.lean",
+      "sha": "d97bf0278c1b610b2aac86f03a9b3576fac6810b",
+      "size": 11590,
+      "source_sha256": "a2ee0faf7352ea0e696dea12048932db5cc329fd129a6bf5c6df5d866728d538"
+    },
+    {
+      "name": "CornerEuler.lean",
+      "sha": "a5ef576553dcbe939bd0988ddf0086a9c04b1121",
+      "size": 4158,
+      "source_sha256": "fa92948c0dc4156bc5bd3920da334ccfa39aa8d6dd7919af6062125c5d7731d4"
+    },
+    {
+      "name": "CosetGap.lean",
+      "sha": "caaf36dfde88a759cd29694eddfc9c69d01afd5b",
+      "size": 1677,
+      "source_sha256": "0fb8f330b59fa83cd540bde641309b377665e8d39ea47f280a782e3b69fe9c79"
+    },
+    {
+      "name": "CyclicGap.lean",
+      "sha": "a1c1b43724310fd71682064204a52423401f9e1c",
+      "size": 15825,
+      "source_sha256": "3403aa9a42c49a8ebc7339c5bf05de5acb3cbc5cbd92f19eca34173dc0e72686"
+    },
+    {
+      "name": "Defs.lean",
+      "sha": "b289df7c8763f1dff26a7bb0fff390d12c6df7c3",
+      "size": 1072,
+      "source_sha256": "d07089cf1f9058d8050da1993183a85d6601870e51880935c289397e0e3c15e9"
+    },
+    {
+      "name": "DenominatorEulerLower.lean",
+      "sha": "77b24064e459357c92ac0f5d1ff4ce660769012e",
+      "size": 7684,
+      "source_sha256": "01d04f072e84edff061812e7137e3a2f294df69fdac79b786bc6f10bc6c8ed42"
+    },
+    {
+      "name": "DenseEulerBounds.lean",
+      "sha": "e89949cfe991052be4dd3b4f4783e6bb411da3d7",
+      "size": 15391,
+      "source_sha256": "547ee845d6ba36c124dd5208a6474ad7875f7dc97559f023980c9a79f55b2c17"
+    },
+    {
+      "name": "DenseHierarchyComparison.lean",
+      "sha": "e411960d8915d316fd6b74a99171b4ddcd7e13d4",
+      "size": 22699,
+      "source_sha256": "fed5bdfebd797058581853ceb251862f7ab03a961921ff3200c5e18a88595756"
+    },
+    {
+      "name": "DenseHierarchyDenominator.lean",
+      "sha": "7209ac3551563ec1146a0696fde834072705468b",
+      "size": 22983,
+      "source_sha256": "6090d5a6e328830188fbbf7276df20974f381dba1d69bd236f0f5aa5ef685d6f"
+    },
+    {
+      "name": "DenseHierarchyLittleO.lean",
+      "sha": "733a59218ded40e4812ebe5285a6a6c4b8bfe515",
+      "size": 3080,
+      "source_sha256": "83ae2f69d103d699579d57d9552e00c72ceea3576d04abf497bd442d43fc8e0a"
+    },
+    {
+      "name": "DenseHierarchyNumerator.lean",
+      "sha": "0adf9f521a04bbed8d259272578bfcc37e5bc714",
+      "size": 10434,
+      "source_sha256": "9bd7f4400cef055383f3430bed7eebef23c51c0f08403686b153a34cb5217e2e"
+    },
+    {
+      "name": "DenseHierarchyParameters.lean",
+      "sha": "615199438d7c92f078f6a0b9c8b91a3f6977938b",
+      "size": 6853,
+      "source_sha256": "c1d20c10316ffaf105a20e835119dff0cbdf1eb421bebac3aac8d1980fc0dd20"
+    },
+    {
+      "name": "EndpointEulerLower.lean",
+      "sha": "2adbb6875d09a77c3980bd73e0ef1ed96c3363ad",
+      "size": 2340,
+      "source_sha256": "0ab573a9502af623a7dab0455d4eb7900a5f5dd08f2db8b60e74b32f96e6ba05"
+    },
+    {
+      "name": "EulerGapAlgebra.lean",
+      "sha": "80b248e7eccd00f0e2775b131aa796aabb40921d",
+      "size": 4022,
+      "source_sha256": "0266e6324a559efd0a367df7630bf417bcb668c76f44bc77eb27b05c17b81f38"
+    },
+    {
+      "name": "EulerHarmonic.lean",
+      "sha": "9236f8aaddce974eb588c3d4d9939a510300c4db",
+      "size": 9609,
+      "source_sha256": "c8a43e92eea9310724964c589e843ccf374a78223b1581ce15216a5c20b6f39b"
+    },
+    {
+      "name": "EulerProductLinear.lean",
+      "sha": "6ebd28160c19be89768f41fa7cffb70f685bd1c2",
+      "size": 11445,
+      "source_sha256": "b79729214d035ff4e341058376bfd845075da7e755717bc36165fe775eac2d46"
+    },
+    {
+      "name": "FactorialTail.lean",
+      "sha": "51b93f39870ca5b9a5794879f96960a3b94a8dd4",
+      "size": 5420,
+      "source_sha256": "3eb601558cb060111a6f9bc55a3a190b6666872926096b1874d4fe7d876e473c"
+    },
+    {
+      "name": "FiniteBrun.lean",
+      "sha": "6996292dcba536d4ffafd63497edcc47e3b2d4bc",
+      "size": 5175,
+      "source_sha256": "d10813042a7a224b8e412d0312df4c89697f5883c122f093f1a07ed80b818413"
+    },
+    {
+      "name": "FiniteIndexBasis.lean",
+      "sha": "62235d78d9a2aa406b98677811a5a62cc5b494ab",
+      "size": 1143,
+      "source_sha256": "7c99b5cdaac54f52259aa37602d2d44ea927ea29f60c7f96cb9db80f3c5c032b"
+    },
+    {
+      "name": "FiniteKernelLattice.lean",
+      "sha": "efab759d9589e988f05a4327bc6ddbb78a68c0eb",
+      "size": 1492,
+      "source_sha256": "1d105bf8f8594bba4f2a62b5ce5ef5cf0e3ba510640ee3570abe4e6e6be68fd5"
+    },
+    {
+      "name": "FirstQuestion.lean",
+      "sha": "b12756109df73eba543c81a3d5d48a4836f63465",
+      "size": 6225,
+      "source_sha256": "9f11eac422d113c4aa87626e3f3dff7157531486ee6b268738fa2d94d9f3777e"
+    },
+    {
+      "name": "FixedQDenominator.lean",
+      "sha": "c0adb234a12e0b66c3a7ef12fcad4974356c3fc8",
+      "size": 4410,
+      "source_sha256": "e968337337d42623e1907315f4997e0e13c5b8c5234e24d47cf0e772677b6487"
+    },
+    {
+      "name": "ForcedPairQuotientHeight.lean",
+      "sha": "66f2464f2100f15054351332c77a1792bbca99d9",
+      "size": 6790,
+      "source_sha256": "41fa48e55deaa35e4d7a73158e054e9cc9c10d9129698808af8d3efa7523ad75"
+    },
+    {
+      "name": "ForcedPairResidueKernel.lean",
+      "sha": "5bbbd18d281ae5617756d19b78344e8c53deb7cb",
+      "size": 6354,
+      "source_sha256": "d43c6576cffe68ed1049016aaddd61cc2d1f6539c9cbd950b4d4fe375696d8ba"
+    },
+    {
+      "name": "ForwardFace.lean",
+      "sha": "c510381dc980fb4502cc7aadf516695ff9fe6251",
+      "size": 3655,
+      "source_sha256": "6f9c05e82d775e41f1a56c48259f06132143b3f938e57d93c79d3df025070002"
+    },
+    {
+      "name": "FundamentalCellCount.lean",
+      "sha": "2c5d8e1149e8b05be201a16c04a09d35fbeed748",
+      "size": 1899,
+      "source_sha256": "4374e736873db17933d5d10cb7dc6d5fc6f1ec8b4949c4771cf13cbe8abf65d3"
+    },
+    {
+      "name": "GeneralEulerInterval.lean",
+      "sha": "237f0f0e4fe4dbaa429599d05f93cf00f72c6228",
+      "size": 5612,
+      "source_sha256": "7a5f81984121cdb4f8e91a1a4cd5a83ee717f2a9cf4903a8e3a7692ee2ac80e4"
+    },
+    {
+      "name": "GeneralEulerPower.lean",
+      "sha": "66cebb538ea10e0e8df3bd55cda8a2544c15a3f4",
+      "size": 5360,
+      "source_sha256": "e97de809d7da569739a2e594a7bcf781cee787aeb826b78fbd42be5a8ed0a26e"
+    },
+    {
+      "name": "GeneralGlobalMediumSieve.lean",
+      "sha": "f6fd3356600bb745826c49fe141c2b571510a01d",
+      "size": 25707,
+      "source_sha256": "d158fea95016772b963102269ee64acb31a7dffb8986d74de8dbd94608be5ea5"
+    },
+    {
+      "name": "GeneralMediumDecomposition.lean",
+      "sha": "c59dcba22f1aac658b2d3e8360bb8babd9d11c00",
+      "size": 9849,
+      "source_sha256": "1291d60b82d21a71de4ec68f90753a99fce25549bd1d52b730dd3b8f6a94981d"
+    },
+    {
+      "name": "GeneralRootSieve.lean",
+      "sha": "f9594fbb7e864181369fba1d6ab08f4eb6e8dd6b",
+      "size": 11819,
+      "source_sha256": "0236912d502591df348d38cbc504d52624d6ea0d478fd1d4be1184f0bc6101a5"
+    },
+    {
+      "name": "GeometricBrun.lean",
+      "sha": "164f69a8ffd785b1496b6917fdeba43f6487d6ef",
+      "size": 1678,
+      "source_sha256": "5e3cd29ac5ea0dd89980d4afd4b7c81eb4dfcdc62deb2de81e1adea6f9008ebd"
+    },
+    {
+      "name": "GeometricSpecialization.lean",
+      "sha": "1694b3e8e8f1b135e477f8c60d7255a311bba25c",
+      "size": 6127,
+      "source_sha256": "83fabf4fe41122d4f3bec3de44145e85b0467d06158acac0be538f66caba2471"
+    },
+    {
+      "name": "GlobalDenominatorFinite.lean",
+      "sha": "4c18f544cd417c971ed802031e1e5d42adde7fb1",
+      "size": 5147,
+      "source_sha256": "51865eb485d5c51190c4b9af8fa73bdee4aee06fdf2d1eb0ec7381d2c1c573e4"
+    },
+    {
+      "name": "GlobalDenominatorSum.lean",
+      "sha": "f1d66f068968a80a495430d0e93ad3c22316db50",
+      "size": 5821,
+      "source_sha256": "edffeb758a3f5afefe3dfd7c3d855b0e019ef60a7cbed320a956ebcb81d7a47a"
+    },
+    {
+      "name": "GlobalMediumSieve.lean",
+      "sha": "9583f036959c7906e4b93f2b79275010bdd345a5",
+      "size": 23093,
+      "source_sha256": "c39afcbc026bf1773a2ac870ecb133d22b204a59b58728c3b4adefcb849a9e2c"
+    },
+    {
+      "name": "GoodPrimeMass.lean",
+      "sha": "1ba1f8bad5ec0e226020ab76cc4aa56849568a76",
+      "size": 5552,
+      "source_sha256": "41f7121db167e24ed6c9cfb5cd9df8e855f0f3bcf04b816cafcb6b992f13fd4f"
+    },
+    {
+      "name": "HierarchyNumerator.lean",
+      "sha": "2b59aa2afa3c12dcb36308a85faa6b093685e270",
+      "size": 9535,
+      "source_sha256": "485d755ae57fb2d9b8559b4454d9115691d8cd64f56c7881b780dc3e13778391"
+    },
+    {
+      "name": "HierarchyParameters.lean",
+      "sha": "cf376dca36ef19809090620348d68ae85461bca7",
+      "size": 5124,
+      "source_sha256": "e9dbf6e30f7c10dc100a518e77a0cb0fb4b2f584ba3748836660f29c15efe973"
+    },
+    {
+      "name": "IntegralBasisRealification.lean",
+      "sha": "65d5722980e347ceef5579ca9f544d921855cb66",
+      "size": 4459,
+      "source_sha256": "35ca93f2977b26733629dec2154c75e4e7ecc946dcbb2814bd3e222ccb6d93c7"
+    },
+    {
+      "name": "IntegralLatticeCount.lean",
+      "sha": "c5d1deb39fe235bcfa6234d744dac40105706aa4",
+      "size": 5462,
+      "source_sha256": "74d3442bae0930c7b3110cff50e3bb7f3e1f25b93f6eb6d5d9d2a60399fa07d5"
+    },
+    {
+      "name": "InvolutionCard.lean",
+      "sha": "9333829981942d25e1b5e2a740bf73fdf1860acd",
+      "size": 8531,
+      "source_sha256": "9a65c94258a9bfd5afeeb1e8929eea7cf939360cbf7f82244aa662aa14bea1df"
+    },
+    {
+      "name": "LargePrimePart.lean",
+      "sha": "11a2d75b1a8b332d95ac85257ea0f726b3c4f308",
+      "size": 8176,
+      "source_sha256": "50d531cef24f9e301df00cb9d57e0a45dd88a591cb951e26448a7adb675be8f3"
+    },
+    {
+      "name": "LargePrimeProductEmbedding.lean",
+      "sha": "2eb9b2ee19c1495c4f1c4eaf47596ab0a6474e8f",
+      "size": 4751,
+      "source_sha256": "f53ee243a3fe2ec09969163e7df89d158815412fe26291f83a1e8815be9d3def"
+    },
+    {
+      "name": "MediumDecomposition.lean",
+      "sha": "573a820a04c2d6457d7587b59e0564b002f88a34",
+      "size": 4392,
+      "source_sha256": "e7199ba10dfb017097544025097437ba777b457dd869b02cb8623cfc84f6d483"
+    },
+    {
+      "name": "MinimalIntegralBasis.lean",
+      "sha": "b037d490fdd89d078aff50d8a4937614134c7cb5",
+      "size": 4494,
+      "source_sha256": "1ac521405941cd79111e05bb36d4e3ebad98f68727252a87d239978e3cb8f386"
+    },
+    {
+      "name": "MixedRatio.lean",
+      "sha": "d2d00cfa6347831a0ed9a3cf4d36c73b92519a1f",
+      "size": 4734,
+      "source_sha256": "1d608ae8faedf517c66fb0f8b6f1ffa305967e35aa099661e1c5c74e1095de26"
+    },
+    {
+      "name": "MixedRatioInt.lean",
+      "sha": "4f3c16b46cadb3235fdbeafbfb74096299a7304b",
+      "size": 4817,
+      "source_sha256": "ec707b0b9a7fdffe6ec6f88adac884ad3981fd56e2b8ce801aa6f812c5f5f72f"
+    },
+    {
+      "name": "NearestShear.lean",
+      "sha": "b9937af09791458a0e1a33aec116909956ec8f0e",
+      "size": 1154,
+      "source_sha256": "681a42c80ddb1aeaa82504be85581665a2ae65e6de3e4804759c593b4737076a"
+    },
+    {
+      "name": "PairLabelEuler.lean",
+      "sha": "5a7acc1ff3c6bb4be90ee01ca5d81a231847edf5",
+      "size": 12061,
+      "source_sha256": "965a2c6289741f424245a03056c45bc60b65978297efd5bc56e8309371349289"
+    },
+    {
+      "name": "PairLattice.lean",
+      "sha": "90fdee625df2ed6d830d0b4aba18150628428e98",
+      "size": 18506,
+      "source_sha256": "cce73e0aef2259f18b1012300d57c1a9eb4e6545425b4d4e90ef33df57a8e359"
+    },
+    {
+      "name": "PairLatticeCompatibility.lean",
+      "sha": "0f71bba4e3b00c3d129810898647483c7ff0c28c",
+      "size": 5578,
+      "source_sha256": "f18cc85bd5ac25fd2a0d66258d744cc0b691d68c841ac3d03d23bc125ab74b72"
+    },
+    {
+      "name": "PairLatticeCount.lean",
+      "sha": "0e89df368fe5c39677633b1011bf1e44567d0265",
+      "size": 3245,
+      "source_sha256": "b014a90b6942d7c7554f937d89709b5840968fb326e97ebc7ee5810684026a01"
+    },
+    {
+      "name": "PairLatticeMomentBound.lean",
+      "sha": "6ab5e2cf54c40df10d8fa47b8dbedf6a909f1595",
+      "size": 20496,
+      "source_sha256": "0a63de9999f628d6a06ff38a098497b73f5e921cf9a124bfe6e6b19ab6a49d23"
+    },
+    {
+      "name": "PairResidueKernel.lean",
+      "sha": "74175f0f31da5d6b7c53d6112632fa6b42ef11de",
+      "size": 8413,
+      "source_sha256": "eeda821ec832819812c6eea18cb0a92d90fa266b6c4a9094d0514fa680b0e0b4"
+    },
+    {
+      "name": "PairStateClassification.lean",
+      "sha": "35c0014e942c8b8dc9cc5a11f3c187935385893b",
+      "size": 8868,
+      "source_sha256": "f36e97eca6ab265588570689f73b83f23aa617536ecd3dff0c61ae2cc38f84b1"
+    },
+    {
+      "name": "PairStateReduction.lean",
+      "sha": "ea319c22a1cf2ce241d3786cd4f009c570b78c01",
+      "size": 9324,
+      "source_sha256": "5c286557690060f07e1c6cbfa4670f1fe07c89218b24e5bb05cc3aa058f8dd84"
+    },
+    {
+      "name": "PairStateWeights.lean",
+      "sha": "a865b09e6e360766372d92b26ea3bd433805cc79",
+      "size": 6943,
+      "source_sha256": "38633ae792d9fb0d6e074988f9c2b97ee034ac71594ce759440a83a233171335"
+    },
+    {
+      "name": "ParameterFloor.lean",
+      "sha": "f8dd385bfcb582231274efe5c2f1c1b1173a9bf1",
+      "size": 2464,
+      "source_sha256": "9358f9cc11997f54e38085a703e14c7f1e93cb44bec1d5c71556d3e6d1bd01e1"
+    },
+    {
+      "name": "Prime.lean",
+      "sha": "9d489277d2b0dcabbefb6ce58736a842ca4e4c58",
+      "size": 1577,
+      "source_sha256": "03576daf611085fd5800c6dd6dc9be8f100ac33c5fa49d568ffa7f2c381f2c5c"
+    },
+    {
+      "name": "PrimeBrun.lean",
+      "sha": "e55b287658de7058a9b87a0108dfb0006de1f582",
+      "size": 13628,
+      "source_sha256": "ec306705cc7a2ed04dc99a257e0d84f9040fabfbd62ebbf33c323dfa7b8941e5"
+    },
+    {
+      "name": "PrimeEuler.lean",
+      "sha": "dab8c5449652f311eeb3acc828994b2289429025",
+      "size": 8277,
+      "source_sha256": "f9251a0aabfa2c66b1c480197d8fc32fd738a52ccb4bba24e00a5b5eef66fd5b"
+    },
+    {
+      "name": "PrimeReciprocal.lean",
+      "sha": "da31b4b3643f9de2eaf4c94f6ce0c64323b494da",
+      "size": 23873,
+      "source_sha256": "3482ca21636bc5799bd7705f8574589df0c963de022bd8fd246dd43d4ebf7f9f"
+    },
+    {
+      "name": "PrimeSubset.lean",
+      "sha": "144c26b3beb9dd2a9ad298e8bc6559e089149a2c",
+      "size": 13280,
+      "source_sha256": "2041cad1df3cce688a9afad2ca6aed1ba2821397430cba1c532b60445cf69cae"
+    },
+    {
+      "name": "PrimeWeightedBlockLower.lean",
+      "sha": "72f474e68c6dd59d72f061c0a24118320eb7a73e",
+      "size": 2736,
+      "source_sha256": "9258c1935d3b940aabe0ef06e43e1f804ccdfb6e40c8358f7061473565549e59"
+    },
+    {
+      "name": "ProductRootHeight.lean",
+      "sha": "461368b20fd8b37325903a0bc0bd5e0a5a8384e3",
+      "size": 3505,
+      "source_sha256": "8e337aabe25d1d9ead1a4e0e792f66b9eac728d95f616ff5f91a7bdaae32a6a1"
+    },
+    {
+      "name": "ProgressionSum.lean",
+      "sha": "29e959d5a983468cbd1c8bc69409ff80d661a773",
+      "size": 8509,
+      "source_sha256": "cc5f5a590f2a78ff730688691f0d60a693da8e5c392638016f469219e893079f"
+    },
+    {
+      "name": "RationalBoundaryAggregation.lean",
+      "sha": "fee91a2e3e155b7e55483db334bbe8e864f0b198",
+      "size": 14905,
+      "source_sha256": "65416035cb71ee1472935e8f73244eb6e35bd6e3f2bf169bea10b52c9464f097"
+    },
+    {
+      "name": "RationalBoundaryMoment.lean",
+      "sha": "43398a675463f108d245b250a029302a29a3df53",
+      "size": 4369,
+      "source_sha256": "aa2ff28d85e9bd058baf5bfa21af9ae99aeaba755105a7cc9b578449c8e9503b"
+    },
+    {
+      "name": "RationalLineLabels.lean",
+      "sha": "800d856ffe89b574434543baf9e29715dc84f464",
+      "size": 4798,
+      "source_sha256": "a7af65c574a5e23b6c1825f3a81b746127299ba389cf51eb30253af89c0a23ee"
+    },
+    {
+      "name": "RationalPairVector.lean",
+      "sha": "0a985912d63a4347de6b380a94d9bb1a3b0aef73",
+      "size": 7350,
+      "source_sha256": "f128252cae53aded9e1705372377879ced12e91787f7e776c33050a0ea33e134"
+    },
+    {
+      "name": "RestrictedRootGap.lean",
+      "sha": "cc83e524e9d0bc4eb9b8b6965336fab948c118be",
+      "size": 16682,
+      "source_sha256": "06c181bf12de6dd3bc360129ac3be9d2deec04e970550478107fd031a790f3aa"
+    },
+    {
+      "name": "RootBoxCandidate.lean",
+      "sha": "2aae05322611e3b62fd8ad0b0f7c4d61e0f88a82",
+      "size": 2511,
+      "source_sha256": "eb0dbf08549b1fb6eb3a96b5bd864a50f7f916686b40da6036daa3f0ef3ac14c"
+    },
+    {
+      "name": "RootBoxFirstMoment.lean",
+      "sha": "7b6d6c0b6bb982d50fe6e0ea89b9497785960444",
+      "size": 21521,
+      "source_sha256": "d4a14eeee04e806e92af7d20bf641a3978dde8938aa7ec6bbfdc981821f53bca"
+    },
+    {
+      "name": "RootBoxLeastMean.lean",
+      "sha": "19c1a3d6f870579ed2c9e761dd74e72054143921",
+      "size": 25671,
+      "source_sha256": "67e92dd671ac47f2395dbf11a0ac5f2a8857da8c710a37e3abb54b88e9dc89d1"
+    },
+    {
+      "name": "RootBoxLocalCount.lean",
+      "sha": "968330d9780bb25cc169d7519ccd8e7294e4be9b",
+      "size": 9449,
+      "source_sha256": "8faa59926b2abd5224de538b92a0bbd8b40c585883b2e6a0508b229d3a1ddaf6"
+    },
+    {
+      "name": "RootBoxSecondMoment.lean",
+      "sha": "3d6feb781dec3f8b5feb26f62f025c4ca67865a9",
+      "size": 29907,
+      "source_sha256": "56f01b5cbb14f6f242c20014fdebd22c9b3ce64f26866bb208c1419a79640559"
+    },
+    {
+      "name": "RootBoxUnitCRT.lean",
+      "sha": "b67711c58e76d1266f799122ce3aee5d4c0c7e23",
+      "size": 10149,
+      "source_sha256": "3e51c90f7f45d4e0113882d712ef5990b55416d2859205728c52061bfd863308"
+    },
+    {
+      "name": "RootBoxVariance.lean",
+      "sha": "28694368d07a4927662cbefe20f250cc93b1f4a8",
+      "size": 15747,
+      "source_sha256": "4a09790bb3d1c9ba1267259e52f737587168962aa3b32dfada441676d393a286"
+    },
+    {
+      "name": "RootSieve.lean",
+      "sha": "13be886fbc6e5ba633e88e178ec7da725dc8e298",
+      "size": 7107,
+      "source_sha256": "e9dd8e3354d5e00f2e2a9eb6361a5c39cca9edb4cb36b0cf4c4033d4fd8be80f"
+    },
+    {
+      "name": "ShearBasis.lean",
+      "sha": "62a4d031e2a1081c64e4e0c130ebc9b390b885b7",
+      "size": 2114,
+      "source_sha256": "7338fa41fa1e70626ec11762c2e5ab526472a9367dcf34161ea6a6978118232a"
+    },
+    {
+      "name": "ShiftedRootBad.lean",
+      "sha": "c71c2fca86d880a4969bb88648ffe9f7eeba062a",
+      "size": 9537,
+      "source_sha256": "5516e087f4725dcebaa43a0856189e7dd50a7e52b4364bfe6161ed33c742b060"
+    },
+    {
+      "name": "ShiftedRootLower.lean",
+      "sha": "b961fea47013fcd0f2653a972fb1ca804c78e39d",
+      "size": 7581,
+      "source_sha256": "76d20e51d4ed74dcfd16c384ef065204866d30c354fa6da92b0a6ceca2a9cc94"
+    },
+    {
+      "name": "SimplifiedFixedQDenominator.lean",
+      "sha": "ffbc12ce620f9706a3fff42c140a7e27f7aa3bc7",
+      "size": 7147,
+      "source_sha256": "7693d20fba331ef5c04b10201553ef8fd670a28dce6c4676d2abe8c288d5c0c1"
+    },
+    {
+      "name": "SqrtParameters.lean",
+      "sha": "007bfe01db17f27c688471222561e3124ab14a59",
+      "size": 13802,
+      "source_sha256": "a3c9b3b9d3d565616d36c93a0977ef635b61b1891ff270775ee867ccf0c6813c"
+    },
+    {
+      "name": "SquaredPrime.lean",
+      "sha": "9a36b1138b8ba7bb7cff0bbcc95991cbd09bfe19",
+      "size": 4577,
+      "source_sha256": "fa1ec2baf457a3a0e353134b7e6d44509b55854847028532fbf7250de504546f"
+    },
+    {
+      "name": "Structural.lean",
+      "sha": "43d67070852a3141eb3a20331d815152f9176635",
+      "size": 2615,
+      "source_sha256": "476eb56f1e956d0e29b7ba38dc53c7a87d4fc52c5661d6f354cabb92ed9979d0"
+    },
+    {
+      "name": "SupNormReduction.lean",
+      "sha": "6860e27110073b8f520f641618b7394d2e3653fc",
+      "size": 5211,
+      "source_sha256": "7fce1af132e6be355773374bd0655094ae2e79cfa52033c13a8095d645f9c3f3"
+    },
+    {
+      "name": "SymmetricTail.lean",
+      "sha": "18833cdfd7a7ed42c4f449cee6e388ee418e6cb3",
+      "size": 12415,
+      "source_sha256": "6b2e28957f83cc72ebcb9af3955d0ef946da695bff36482cb4c6f06a0cc3e2a5"
+    },
+    {
+      "name": "ThreeStateEuler.lean",
+      "sha": "9a86ada20ef8efee5a1ae76f86e4ce350e0c14c3",
+      "size": 4890,
+      "source_sha256": "a20f42e5d13efc1497dd3434c2dc587f562b12d89bd7d637b1c7b5322a0e83af"
+    },
+    {
+      "name": "TrackedIntegralLatticeCount.lean",
+      "sha": "92817facce969360407c03707bc80e66823b07c8",
+      "size": 5970,
+      "source_sha256": "abffa2e0047cb1e27715b7eea35d55aaa3d8d71b5d37efb6cf7423416f5085a6"
+    },
+    {
+      "name": "TwoStateMoment.lean",
+      "sha": "b5a3a7cac284c643832fcf29cbac77325ca5f7af",
+      "size": 6320,
+      "source_sha256": "c9e893d0ec58161897387012144a4a432f771f8ef2defac1433ce271835d18ae"
+    },
+    {
+      "name": "UnitProgressions.lean",
+      "sha": "d22cf4dcae6de88af7d9bb615ba4a0a5a375d3e0",
+      "size": 3692,
+      "source_sha256": "0d3f619a8bb23225ad35603ea0daef9ef71228330670bee301eedfd123ae807b"
+    },
+    {
+      "name": "WeightedSubsetTruncation.lean",
+      "sha": "33fb8f8639b71365ca889e56252b5d4c13fd6b67",
+      "size": 7895,
+      "source_sha256": "fd4236741cf6c110ecec663cae6faa6a58f3729321066b18b788d84c7a1a9130"
+    },
+    {
+      "name": "ZModPiCRT.lean",
+      "sha": "cfc24025f67678a567379e5027f5c467fdafbb91",
+      "size": 1668,
+      "source_sha256": "3faec0e8d93ed97b2b37f9b880be07a869eed25f4b5a22f00225f201c90b1e30"
+    },
+    {
+      "name": "ZonotopeCover.lean",
+      "sha": "ea1a0eb81a9045272af9214b9a9ba44ae2f9f20c",
+      "size": 4304,
+      "source_sha256": "9f6213b2d8429993c863136c7b35f8c7f1dfc4990baafb34abca92f1ab9fc3af"
+    },
+    {
+      "name": "ZonotopeMeasure.lean",
+      "sha": "426e78aa6eee82ee75050a61b470ec533ec73264",
+      "size": 5684,
+      "source_sha256": "8e056998c62e7056c9bb57079a1ecdd89752f50285156aae2d9da892345ca4c1"
+    }
+  ],
+  "local_repairs": [
+    "Explicit type variables in Bonferroni, SymmetricTail, FiniteBrun, PrimeBrun, PrimeSubset, PrimeEuler, and GlobalMediumSieve for unchanged project autoImplicit=false setting",
+    "Remove unused SymmetricTail zero-case simp argument",
+    "Result bridge restricts real-cutoff Big-O along natural cast tending to infinity, matching the exact natural-domain upstream statement",
+    "Dependency-ordered source consolidation into FirstQuestionBundle.lean with one isolated section per original unit after opcheckexit137; mathematical declarations unchanged",
+    "Explicit type variables in GeneralEulerPower, RootBoxFirstMoment, RootBoxSecondMoment, RootBoxVariance, and ThreeStateEuler for unchanged project autoImplicit=false setting",
+    "The 75 additional hierarchy source units are dependency-ordered into five bundles with isolated sections and unchanged mathematical declarations; the accepted first bundle remains byte-identical",
+    "Use explicit Matrix.of in two 2-by-2 determinant reductions and explicit coordinate cast goals in two lattice-count embeddings for current mathlib transparency",
+    "Unfold dependent prime constructors before conditional simplification in PairResidueKernel and ForcedPairResidueKernel",
+    "Replace three standalone module tactics in ZonotopeCover and BasisZonotopeCount by smul distributivity and abel; raw-text lint treats standalone module as a module header",
+    "Use explicit coordinate equations before integer-to-natural cast simplification in four RootBoxSecondMoment CRT reductions",
+    "Use only filter membership and true_and simplification in ShiftedRootLower to retain the finite-set predicate form"
+  ],
+  "bundles": {
+    "FirstQuestionBundle.lean": [
+      {
+        "source_unit": "Defs.lean",
+        "start_line": 16,
+        "end_line": 60,
+        "repaired_unit_sha256": "0cc0da05f39d9e654bf7f70e1c97ac64b8f97fc0a97a2fc71a28f9157f4a49ff"
+      },
+      {
+        "source_unit": "Structural.lean",
+        "start_line": 61,
+        "end_line": 136,
+        "repaired_unit_sha256": "730b2025065aa53fa7f3faaa4f9b57b43aabe68b610b272ebfb66efc71d1f9d9"
+      },
+      {
+        "source_unit": "CRT.lean",
+        "start_line": 137,
+        "end_line": 198,
+        "repaired_unit_sha256": "321165ba51bc43645a4d8ba88ec6fa75569f57e717c454457aec0428f0b07ac5"
+      },
+      {
+        "source_unit": "CosetGap.lean",
+        "start_line": 199,
+        "end_line": 253,
+        "repaired_unit_sha256": "e4f37011e7913a648757554f335d7c7e08424658059690ac51663cbe2db202fc"
+      },
+      {
+        "source_unit": "CyclicGap.lean",
+        "start_line": 254,
+        "end_line": 662,
+        "repaired_unit_sha256": "d8e39835071d1227d34f2be9ec34ce12261191f301197f49c33d14f900744e57"
+      },
+      {
+        "source_unit": "InvolutionCard.lean",
+        "start_line": 663,
+        "end_line": 868,
+        "repaired_unit_sha256": "fe39ef29ec771b1defa9c4adb8da050023d99f84747ea2b2ec5ba3e922816a6a"
+      },
+      {
+        "source_unit": "RestrictedRootGap.lean",
+        "start_line": 869,
+        "end_line": 1252,
+        "repaired_unit_sha256": "4482c2a9b8e797b62fde46b45a1500f7cb7218b6da57b9af01d00dcace7afe2a"
+      },
+      {
+        "source_unit": "Bonferroni.lean",
+        "start_line": 1253,
+        "end_line": 1336,
+        "repaired_unit_sha256": "53c868fa379d32ea3116b66ac6ca81058671b6a441f536d7cfa3b1e4af6ae52b"
+      },
+      {
+        "source_unit": "FiniteBrun.lean",
+        "start_line": 1337,
+        "end_line": 1475,
+        "repaired_unit_sha256": "11c43b833887f4b1b8ae554304421a484533a0996e1459a41f91b88148d2fdf7"
+      },
+      {
+        "source_unit": "ProgressionSum.lean",
+        "start_line": 1476,
+        "end_line": 1695,
+        "repaired_unit_sha256": "f7cabb07150e4987f5477311433c04e0c0c0a48defdefcd035228befc3dea4b7"
+      },
+      {
+        "source_unit": "SymmetricTail.lean",
+        "start_line": 1696,
+        "end_line": 2016,
+        "repaired_unit_sha256": "7455a4f4cbde81b2c8e5c2229bced5122353e877f3f805d2daf8be3b5691aed2"
+      },
+      {
+        "source_unit": "PrimeBrun.lean",
+        "start_line": 2017,
+        "end_line": 2353,
+        "repaired_unit_sha256": "60ff18291e3436842590f6ff0da3f625f1022ca7a9c598907fba9cd2f7fbbc27"
+      },
+      {
+        "source_unit": "UnitProgressions.lean",
+        "start_line": 2354,
+        "end_line": 2459,
+        "repaired_unit_sha256": "332237213391fd1adf02e625a1f7eaf3b21b5f0df2ab0caf695d3dba093e9be3"
+      },
+      {
+        "source_unit": "RootSieve.lean",
+        "start_line": 2460,
+        "end_line": 2655,
+        "repaired_unit_sha256": "0fd9e0cdc604e18ef6226ce34989181fe885fbd82f6e641fdb39337dad3b6f29"
+      },
+      {
+        "source_unit": "LargePrimePart.lean",
+        "start_line": 2656,
+        "end_line": 2859,
+        "repaired_unit_sha256": "6b60273c7380bc5f76492182db7358fdf939cbd792a58614c97261e6f2f32720"
+      },
+      {
+        "source_unit": "PrimeSubset.lean",
+        "start_line": 2860,
+        "end_line": 3182,
+        "repaired_unit_sha256": "db78353c111a0dc30baee586a1d8f09ac88187ac17521cf7bbdee698f1b3e8b3"
+      },
+      {
+        "source_unit": "MediumDecomposition.lean",
+        "start_line": 3183,
+        "end_line": 3303,
+        "repaired_unit_sha256": "e81da5702f6d1191e7b7f15f567b9393bb3e049721190b8cbcd40dab9e5feddc"
+      },
+      {
+        "source_unit": "SquaredPrime.lean",
+        "start_line": 3304,
+        "end_line": 3427,
+        "repaired_unit_sha256": "be2ac62d330532035dc59b8011c7e8ad1aad3816314ff79246c9a0ac7027ce8d"
+      },
+      {
+        "source_unit": "GlobalMediumSieve.lean",
+        "start_line": 3428,
+        "end_line": 3975,
+        "repaired_unit_sha256": "7e3504445f8bf146075460b69494f443ab3bae7f2aef769ca244b890ff2ac066"
+      },
+      {
+        "source_unit": "FactorialTail.lean",
+        "start_line": 3976,
+        "end_line": 4113,
+        "repaired_unit_sha256": "b0229bdec05d5b02173440a9323b18822ab74577ba12422d0d9ff14192b2ab6c"
+      },
+      {
+        "source_unit": "PrimeReciprocal.lean",
+        "start_line": 4114,
+        "end_line": 4645,
+        "repaired_unit_sha256": "69b156ee0f98660c7a6cc3fbe3b2a1682c4540ed300289500da6d10d68d947f3"
+      },
+      {
+        "source_unit": "PrimeEuler.lean",
+        "start_line": 4646,
+        "end_line": 4850,
+        "repaired_unit_sha256": "3458f4ba2ea0c94f7c1f741d09b8ae4b0fcce20b820795dc4bc6c811ba31293d"
+      },
+      {
+        "source_unit": "GeometricBrun.lean",
+        "start_line": 4851,
+        "end_line": 4898,
+        "repaired_unit_sha256": "4e0735ca3cf079320ed2f5a3bca823ce4718d38c107ca33d73bb7e5b22da057b"
+      },
+      {
+        "source_unit": "GeometricSpecialization.lean",
+        "start_line": 4899,
+        "end_line": 5049,
+        "repaired_unit_sha256": "bcddab76292756c7b472bd929650ea5a0aa4a8a3f09bf9acfde598fe4209f9fe"
+      },
+      {
+        "source_unit": "SqrtParameters.lean",
+        "start_line": 5050,
+        "end_line": 5394,
+        "repaired_unit_sha256": "0cf909fc9f5ebdbeda79e4035a87f6e2b34de0bfa25d5e2d4735dcf67b64bb8c"
+      },
+      {
+        "source_unit": "FirstQuestion.lean",
+        "start_line": 5395,
+        "end_line": 5558,
+        "repaired_unit_sha256": "aba18d814565278376403e20ac055fc44f393cb8a44d526382c1679cc558fb0e"
+      }
+    ],
+    "HierarchyBundle01.lean": [
+      {
+        "source_unit": "ZModPiCRT.lean",
+        "start_line": 14,
+        "end_line": 67,
+        "repaired_unit_sha256": "13a78c58e0c5a4526e235fe9c92c8fc8bf409153d21b83d194b22dd9a3c42d85"
+      },
+      {
+        "source_unit": "FiniteIndexBasis.lean",
+        "start_line": 68,
+        "end_line": 103,
+        "repaired_unit_sha256": "37a9444be78cf3f1b01eed2adfc956af9d73f601108120d6cbe99cd05ecdfd84"
+      },
+      {
+        "source_unit": "FiniteKernelLattice.lean",
+        "start_line": 104,
+        "end_line": 145,
+        "repaired_unit_sha256": "c3734d2fbef8096504448b848d442584ca7e22566ea60ea204fd7e7361ad549c"
+      },
+      {
+        "source_unit": "RootBoxFirstMoment.lean",
+        "start_line": 146,
+        "end_line": 689,
+        "repaired_unit_sha256": "06468a214141368065a13ea96f0ec4112d5345b2573e80e614067577629b8058"
+      },
+      {
+        "source_unit": "PairLattice.lean",
+        "start_line": 690,
+        "end_line": 1175,
+        "repaired_unit_sha256": "6356059a6f052b585417488aaaefa190dad6bec814e57a56f27e432217aa33ae"
+      },
+      {
+        "source_unit": "PairResidueKernel.lean",
+        "start_line": 1176,
+        "end_line": 1388,
+        "repaired_unit_sha256": "ebcac9d5b6b0ab6f96eb6345fac8becb50b32e4f72c308aab6251dcefe7911a6"
+      },
+      {
+        "source_unit": "ForcedPairResidueKernel.lean",
+        "start_line": 1389,
+        "end_line": 1559,
+        "repaired_unit_sha256": "270b54ef3ee5694f9bb962cc85dc6df3f576a62f6e788084caeaf96b79475647"
+      },
+      {
+        "source_unit": "ShearBasis.lean",
+        "start_line": 1560,
+        "end_line": 1623,
+        "repaired_unit_sha256": "721711923b63eb41e759cb8275f0cfaf1d957acfa054139467677166db30edd9"
+      },
+      {
+        "source_unit": "NearestShear.lean",
+        "start_line": 1624,
+        "end_line": 1662,
+        "repaired_unit_sha256": "ae409bbdd3e8ab9613f9f82969d673a384e36bd6055e9efea8a30177cb16b299"
+      },
+      {
+        "source_unit": "MinimalIntegralBasis.lean",
+        "start_line": 1663,
+        "end_line": 1789,
+        "repaired_unit_sha256": "aeb361eaaace57903f6590be45565609ccbb270e1e15b9e9eb946f3849239f5c"
+      },
+      {
+        "source_unit": "FundamentalCellCount.lean",
+        "start_line": 1790,
+        "end_line": 1844,
+        "repaired_unit_sha256": "d466d9682d2019bbd94ddb6ddd649b3ad9310c967b4e015cb3795549010c80db"
+      },
+      {
+        "source_unit": "ForwardFace.lean",
+        "start_line": 1845,
+        "end_line": 1946,
+        "repaired_unit_sha256": "6ca33453e5d764dd8293062843656f95e912adf53f939c9a2b6e1fde5bd8d78c"
+      },
+      {
+        "source_unit": "ZonotopeCover.lean",
+        "start_line": 1947,
+        "end_line": 2075,
+        "repaired_unit_sha256": "bd368be21aaebbf1dd4c0942918f1d9cb84b407e2c703e135a964c2b40960ced"
+      },
+      {
+        "source_unit": "ZonotopeMeasure.lean",
+        "start_line": 2076,
+        "end_line": 2217,
+        "repaired_unit_sha256": "b7eb467bb5f3522b310e523892302b1cd6dc01085466c1fafea6fd34266d94c1"
+      },
+      {
+        "source_unit": "BasisZonotopeCount.lean",
+        "start_line": 2218,
+        "end_line": 2443,
+        "repaired_unit_sha256": "c2fb17abb6ebac16bda5ad1c7c90515498204dc598d7d2424b690bb8e0124a19"
+      },
+      {
+        "source_unit": "SupNormReduction.lean",
+        "start_line": 2444,
+        "end_line": 2583,
+        "repaired_unit_sha256": "861e828de37148ba866a4dc507751d805cc05aedb40a7be3308d1d24f81b7b90"
+      },
+      {
+        "source_unit": "IntegralBasisRealification.lean",
+        "start_line": 2584,
+        "end_line": 2699,
+        "repaired_unit_sha256": "69f87a42aa40df9455858fa91d9caef822ab8e08d152b389b0889e30e5992ed0"
+      },
+      {
+        "source_unit": "IntegralLatticeCount.lean",
+        "start_line": 2700,
+        "end_line": 2849,
+        "repaired_unit_sha256": "016f8a6769b25a737dc427f2302e22ce3db0a7635fdb7f4f27666c7f9e099e06"
+      },
+      {
+        "source_unit": "TrackedIntegralLatticeCount.lean",
+        "start_line": 2850,
+        "end_line": 2996,
+        "repaired_unit_sha256": "705a76d0af941b3047466869a3be2ce0e7bb2909353ebdc523f139e08292b445"
+      },
+      {
+        "source_unit": "PairLatticeCount.lean",
+        "start_line": 2997,
+        "end_line": 3080,
+        "repaired_unit_sha256": "ff1ce936e89fd02698e5b35927adb6aef55d332ce2d68e9f28adae3ac1c42c6c"
+      },
+      {
+        "source_unit": "MixedRatio.lean",
+        "start_line": 3081,
+        "end_line": 3198,
+        "repaired_unit_sha256": "64dec80b5c01eabbcf724c0fadb64857f004d2bf769c722b2a9e2438a9e8a1c6"
+      }
+    ],
+    "HierarchyBundle02.lean": [
+      {
+        "source_unit": "MixedRatioInt.lean",
+        "start_line": 7,
+        "end_line": 129,
+        "repaired_unit_sha256": "124f020586680e9b0e44bdfe1144e4f6d0c0f7301aa624a6085cce5c9dfd3e1a"
+      },
+      {
+        "source_unit": "ProductRootHeight.lean",
+        "start_line": 130,
+        "end_line": 222,
+        "repaired_unit_sha256": "daaf08e4f21da3927dab6ac29cfd1ac27d43cbe8d31afb2fc762ef44435d98aa"
+      },
+      {
+        "source_unit": "PairLatticeCompatibility.lean",
+        "start_line": 223,
+        "end_line": 351,
+        "repaired_unit_sha256": "991434ace208b31da15820034f355ff2e9e4a68fa89b0cf6aecb1fe412cb38f7"
+      },
+      {
+        "source_unit": "ForcedPairQuotientHeight.lean",
+        "start_line": 352,
+        "end_line": 516,
+        "repaired_unit_sha256": "08f7919a9785f0f18ade63b83fa8ec7f6a42ab43db133607e25bc4aae4877e6a"
+      },
+      {
+        "source_unit": "ThreeStateEuler.lean",
+        "start_line": 517,
+        "end_line": 649,
+        "repaired_unit_sha256": "156eff37dadb419af2259be5ad0e503e3e88a45f6c87c3eab9c8914efbb7a5a8"
+      },
+      {
+        "source_unit": "CornerEuler.lean",
+        "start_line": 650,
+        "end_line": 757,
+        "repaired_unit_sha256": "9ec34fd29c47fe973aa69094de8b3f782897b7355c232716235ff37e3a6dfbca"
+      },
+      {
+        "source_unit": "PairLabelEuler.lean",
+        "start_line": 758,
+        "end_line": 1056,
+        "repaired_unit_sha256": "429d60c78bbc4ec3063cc4025160951056a21e0688cc4bf7dd2f2758a2e33c4e"
+      },
+      {
+        "source_unit": "RationalLineLabels.lean",
+        "start_line": 1057,
+        "end_line": 1191,
+        "repaired_unit_sha256": "ebc1dd97b9aab2ecdc097a453a6d8d6f0de7a3f5b2160ac86ca4b13aaa8bcfc4"
+      },
+      {
+        "source_unit": "RationalPairVector.lean",
+        "start_line": 1192,
+        "end_line": 1368,
+        "repaired_unit_sha256": "189717d90fc500ed77029467072ed6e2f6927d927b89c7635d2ae6a7b6caa95d"
+      },
+      {
+        "source_unit": "TwoStateMoment.lean",
+        "start_line": 1369,
+        "end_line": 1547,
+        "repaired_unit_sha256": "41465a91490d60dbf0c411bb9f3f01c4f951d3a4ddf716144378e0ad22444863"
+      },
+      {
+        "source_unit": "RationalBoundaryMoment.lean",
+        "start_line": 1548,
+        "end_line": 1670,
+        "repaired_unit_sha256": "a2797cb3d121773da8de661cae6e3b35137d1e2dd13c5a0c16ef2fa5ed4f2f18"
+      },
+      {
+        "source_unit": "RationalBoundaryAggregation.lean",
+        "start_line": 1671,
+        "end_line": 2034,
+        "repaired_unit_sha256": "b9ff0087cbe35a36d9715617d06579905143f23edcde9a42e17d790f058f820d"
+      },
+      {
+        "source_unit": "PairStateReduction.lean",
+        "start_line": 2035,
+        "end_line": 2261,
+        "repaired_unit_sha256": "bafa6f899da79f4e574dcee78c89e0f732ba449618a0ff577a28bcc7bee18cf9"
+      },
+      {
+        "source_unit": "PairStateWeights.lean",
+        "start_line": 2262,
+        "end_line": 2438,
+        "repaired_unit_sha256": "7c5457bcf6bd1601a1c7a2faeaee99c2692e22096cbff7e101c46a795281363e"
+      },
+      {
+        "source_unit": "PairStateClassification.lean",
+        "start_line": 2439,
+        "end_line": 2644,
+        "repaired_unit_sha256": "911f0fff25717d6dbd7a880a93dc1102dedf14942dcd5989d4f106d4cf958a7e"
+      },
+      {
+        "source_unit": "PairLatticeMomentBound.lean",
+        "start_line": 2645,
+        "end_line": 3139,
+        "repaired_unit_sha256": "732be3cb316741fc948380e596ce6b3043925bc477abcc5004a1bf4e2705b95e"
+      }
+    ],
+    "HierarchyBundle03.lean": [
+      {
+        "source_unit": "RootBoxLocalCount.lean",
+        "start_line": 6,
+        "end_line": 245,
+        "repaired_unit_sha256": "f7af39be611618f0f7d7db728d80a1da84fc5540549a4c71410092ec1fbce53a"
+      },
+      {
+        "source_unit": "RootBoxSecondMoment.lean",
+        "start_line": 246,
+        "end_line": 957,
+        "repaired_unit_sha256": "53563d8e46fea0c78d899887236e5caf2cd429050297d4cba4aa41bca1136db3"
+      },
+      {
+        "source_unit": "RootBoxVariance.lean",
+        "start_line": 958,
+        "end_line": 1351,
+        "repaired_unit_sha256": "5cbd0a0f9b68ab96b3cf3f59117e5391ae0e26d3885d34652409ee20bd107a7b"
+      },
+      {
+        "source_unit": "EulerProductLinear.lean",
+        "start_line": 1352,
+        "end_line": 1653,
+        "repaired_unit_sha256": "efd6b90e02572c9a5f39e08553d784660c9dd29a3965e5f422784999325035a0"
+      },
+      {
+        "source_unit": "RootBoxLeastMean.lean",
+        "start_line": 1654,
+        "end_line": 2276,
+        "repaired_unit_sha256": "788195d8dc9e38a7420675f0b5885cfa080fe18fe16b1776784aa924f9bfebb8"
+      },
+      {
+        "source_unit": "RootBoxCandidate.lean",
+        "start_line": 2277,
+        "end_line": 2344,
+        "repaired_unit_sha256": "a47021eec10cd9f60523a52ffa1345e3643a0724a11c5905e547d11528202914"
+      },
+      {
+        "source_unit": "RootBoxUnitCRT.lean",
+        "start_line": 2345,
+        "end_line": 2591,
+        "repaired_unit_sha256": "6e51ed248e3690978a9a0c8dc12293bf970beb30269d6e14d8c08f34bf9ff9e4"
+      },
+      {
+        "source_unit": "GeneralRootSieve.lean",
+        "start_line": 2592,
+        "end_line": 2891,
+        "repaired_unit_sha256": "fa9a50a49366edf2ba72bfc9149fd2d4e9c6839d9154a6345276d9d25ac75432"
+      },
+      {
+        "source_unit": "GeneralMediumDecomposition.lean",
+        "start_line": 2892,
+        "end_line": 3139,
+        "repaired_unit_sha256": "b821e1d5901c56530814a3625b02a7dc1db82443636f1d62e9e653734058527c"
+      }
+    ],
+    "HierarchyBundle04.lean": [
+      {
+        "source_unit": "CardMediumDecomposition.lean",
+        "start_line": 8,
+        "end_line": 297,
+        "repaired_unit_sha256": "adb3b37789fa5e22114dcad398585162ae7e570d36c1981454ab3c60b462a8de"
+      },
+      {
+        "source_unit": "GeneralGlobalMediumSieve.lean",
+        "start_line": 298,
+        "end_line": 869,
+        "repaired_unit_sha256": "cc3b8ba67410f654288984b26e696c31328556fa628a821881ce63609c524bd1"
+      },
+      {
+        "source_unit": "ShiftedRootBad.lean",
+        "start_line": 870,
+        "end_line": 1114,
+        "repaired_unit_sha256": "39d7227f24b2f20f8825c670ed8b8438f57b0776a24e9015f9769b6d68600ed9"
+      },
+      {
+        "source_unit": "Prime.lean",
+        "start_line": 1115,
+        "end_line": 1160,
+        "repaired_unit_sha256": "314f50f7d0d47908b802e6781cabdb17c417cbcdc8313fd020ca21fba5dd8d66"
+      },
+      {
+        "source_unit": "ShiftedRootLower.lean",
+        "start_line": 1161,
+        "end_line": 1350,
+        "repaired_unit_sha256": "5f5c8a0265d4f0e826cc1e8c34d03789ff94ab4f0e2365c3156e430fd0bdcebd"
+      },
+      {
+        "source_unit": "BadUnitPrimeSieve.lean",
+        "start_line": 1351,
+        "end_line": 1514,
+        "repaired_unit_sha256": "f05981770e12ae5e53404caaa3ea01eb64d3018e6fa9a2a6ae6d5881fb20e026"
+      },
+      {
+        "source_unit": "GoodPrimeMass.lean",
+        "start_line": 1515,
+        "end_line": 1663,
+        "repaired_unit_sha256": "e1c88fcbd035ae59c46e988fa452a1e21b3db560c350a391e4d9fc524e7499c0"
+      },
+      {
+        "source_unit": "FixedQDenominator.lean",
+        "start_line": 1664,
+        "end_line": 1771,
+        "repaired_unit_sha256": "3e5eb1f0199c087840f4f82838be17421c601b0876bdcb33ae136e50045b835d"
+      },
+      {
+        "source_unit": "SimplifiedFixedQDenominator.lean",
+        "start_line": 1772,
+        "end_line": 1940,
+        "repaired_unit_sha256": "688de3bfd9545c32fd614368bcac7939529a56a0507f50a43e313c514da926c5"
+      },
+      {
+        "source_unit": "PrimeWeightedBlockLower.lean",
+        "start_line": 1941,
+        "end_line": 2015,
+        "repaired_unit_sha256": "3e74b74fb51f015e8a1e850a5a75ecd7a557d9f1ece76a374a5fcca61a52752e"
+      },
+      {
+        "source_unit": "LargePrimeProductEmbedding.lean",
+        "start_line": 2016,
+        "end_line": 2138,
+        "repaired_unit_sha256": "68af36c54b39d500f0ff38609943cdc5ab1997693da2742e120e58b0415d1be4"
+      },
+      {
+        "source_unit": "ParameterFloor.lean",
+        "start_line": 2139,
+        "end_line": 2218,
+        "repaired_unit_sha256": "95fadec4af58098133ac08815ffb2d5026472117d6ad240e98396e3d3e4aeb8d"
+      },
+      {
+        "source_unit": "EulerHarmonic.lean",
+        "start_line": 2219,
+        "end_line": 2457,
+        "repaired_unit_sha256": "c3306b77d0855fcba53297ae9a1a5092e704bb395f12decffa12f369129ade50"
+      },
+      {
+        "source_unit": "GeneralEulerPower.lean",
+        "start_line": 2458,
+        "end_line": 2599,
+        "repaired_unit_sha256": "401c75a15a97b8a779abb2f2d58018cc0a67b5507b90ba4fd966041a301275b7"
+      },
+      {
+        "source_unit": "WeightedSubsetTruncation.lean",
+        "start_line": 2600,
+        "end_line": 2788,
+        "repaired_unit_sha256": "abb97d7d5fdc10c97c4a485c1d208bf16b5f461828ee3d067eb0f4422a696d11"
+      },
+      {
+        "source_unit": "GlobalDenominatorFinite.lean",
+        "start_line": 2789,
+        "end_line": 2908,
+        "repaired_unit_sha256": "d28886fe268074ab5386c5145f8134f5fb9161c54d0601e168951e71aa309856"
+      },
+      {
+        "source_unit": "GlobalDenominatorSum.lean",
+        "start_line": 2909,
+        "end_line": 3050,
+        "repaired_unit_sha256": "f669ab7a4eb306b8837e0b9f86c03cccdad14fd3f4002f3c1fbed6cd54df99dd"
+      }
+    ],
+    "HierarchyBundle05.lean": [
+      {
+        "source_unit": "DenominatorEulerLower.lean",
+        "start_line": 8,
+        "end_line": 190,
+        "repaired_unit_sha256": "b858939e9a3304715d84c085ecb30d4d9dac67c0984c12fb2aa6ecdaeb99dd43"
+      },
+      {
+        "source_unit": "GeneralEulerInterval.lean",
+        "start_line": 191,
+        "end_line": 311,
+        "repaired_unit_sha256": "6d5040c97da0354a698fb67d44fc4be39137f1b209f152e0f4e8e97435b7bce2"
+      },
+      {
+        "source_unit": "EulerGapAlgebra.lean",
+        "start_line": 312,
+        "end_line": 421,
+        "repaired_unit_sha256": "9708026148a4d79e3180e566092beb0002ae509fd9f5d40b5a73ccb946d368cc"
+      },
+      {
+        "source_unit": "EndpointEulerLower.lean",
+        "start_line": 422,
+        "end_line": 486,
+        "repaired_unit_sha256": "d114f763b2322298926a921ffcfc5eda1e0e81c1ad92abf7f728cc3867790448"
+      },
+      {
+        "source_unit": "HierarchyParameters.lean",
+        "start_line": 487,
+        "end_line": 622,
+        "repaired_unit_sha256": "a928e431b26df7f8505f3dc764a38c6784c68f08b41da4bc5a26337c02f5f5bc"
+      },
+      {
+        "source_unit": "DenseHierarchyParameters.lean",
+        "start_line": 623,
+        "end_line": 789,
+        "repaired_unit_sha256": "ab422d385d69a1c0e16413a960ec4a8e6fc50f27989eea9428138f065932edfa"
+      },
+      {
+        "source_unit": "HierarchyNumerator.lean",
+        "start_line": 790,
+        "end_line": 1029,
+        "repaired_unit_sha256": "d3a169ce2362688acd070394fdb6ccc399bc373b75c2150a98861e16b7645304"
+      },
+      {
+        "source_unit": "DenseHierarchyNumerator.lean",
+        "start_line": 1030,
+        "end_line": 1290,
+        "repaired_unit_sha256": "64fdd62d52be5992f04d5adf588f77938ca71dd4966895309babe5dee1fb9232"
+      },
+      {
+        "source_unit": "DenseEulerBounds.lean",
+        "start_line": 1291,
+        "end_line": 1657,
+        "repaired_unit_sha256": "0f573a726251b301b2d6a12d174a1674ee7d71ea3ff4028c3acddaf408904956"
+      },
+      {
+        "source_unit": "DenseHierarchyDenominator.lean",
+        "start_line": 1658,
+        "end_line": 2171,
+        "repaired_unit_sha256": "0a85d5b8b12b083965a67e0deff7118d39ecba2697041b574865ed7f8b9e2254"
+      },
+      {
+        "source_unit": "DenseHierarchyComparison.lean",
+        "start_line": 2172,
+        "end_line": 2661,
+        "repaired_unit_sha256": "1da02757d1feda4664677ea5034aece13a427e060edcc6b010b2727e3f0e2b8b"
+      },
+      {
+        "source_unit": "DenseHierarchyLittleO.lean",
+        "start_line": 2662,
+        "end_line": 2748,
+        "repaired_unit_sha256": "f67f55928fab374ee96f0545037c1de9a00a088a4ef06eac685809c1ec9ac1e6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "repository": "XC0R/formal-conjectures",
+  "commit": "f58dea7d2cc5c9da2e050ec80a73e838b54a6dd2",
+  "path": "FormalConjectures/ErdosProblems/370.lean",
+  "source_git_blob": "f0e5b3d4ba1dade657c7aa6a2dfc209e2836f60b",
+  "source_sha256": "feb076193d48d6638a9986ee6cbb6d3da524a7c2958980af64ec1e5b67053a61",
+  "license": "Apache-2.0",
+  "license_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "notice": "None in pinned root listing",
+  "adaptations": [
+    "Current upstream import",
+    "Isolated namespace and renamed result",
+    "Removed category attribute and answer equivalence wrapper",
+    "Replaced two obsolete supremum divisor proofs with Nat.maxPrimeFac_dvd"
+  ],
+  "installed_file": "OpenProofs/Lib/P370Imported/ConsecutiveSmooth.lean",
+  "installed_sha256": "0cce1582f0325d84127d105654bc9056684c23f1aed9c6569a5b7f34cb3c6ceb"
+}

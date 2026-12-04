@@ -1,0 +1,5 @@
+# Attempt log: `Erdos1084.erdos_1084.variants.upper_d2`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T05:01:25Z [agent] blocked: Exact candidate try1 has zero errors and one remaining large-n gap. Set c=1/2; the full requested inequality is verified for every 1<=n<=35 from the proved f(2,n)+3<=3n estimate. Also verified the algebraic boundary-deletion reduction e<=3n-sqrt(12n-3), conditional on the concrete Euler and peeled-edge bounds. Missing n>=36: geometric perimeter/face-counting estimates for arbitrary separated planar point sets; degree-three deletion alone gives a constant deficit, not a square-root deficit. Next: formalize outer-face boundary removal or planar isoperimetry and apply the verified algebra. Archived exact file retains all verified helpers; logs work/goal-1084-upper-exact-try1.log and work/goal-1084-sharp-assembly-try3.log. [work saved to work/attempts/Erdos1084.erdos_1084.variants.upper_d2-e193eb.lean; ./op begin restores it]

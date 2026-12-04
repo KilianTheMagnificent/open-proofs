@@ -1,0 +1,5 @@
+# Attempt log: `Erdos1099.erdos_1099.variants.factorial`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T05:10:30Z [agent] blocked: Exact try2 has zero errors and one remaining uniform-construction gap. Ported and checked divisor-chain energy refinement, proved exact equality with the upstream Nat.nth statistic including n=0, and proved the concrete bound h_alpha(n!) <= sum_{i<n} i^alpha via the factorial divisor chain. This bound grows and does not imply the requested uniform constant. Exact theorem is reduced to chains of divisors from 1 to n! with uniformly bounded energy. Tenenbaum1987 Theorems2-3 and its2000 corrigendum were read; the missing work is the central-shell analytic divisor-distribution estimate (including the factorial small-prime split). The Vose cofinal sequence does not establish every factorial. See work/goal-1099-factorial-reduction.lean, work/goal-1099-factorial-exact-try2.log, work/goal-1099-reading.json and docs/divisor-energy-port.md. [work saved to work/attempts/Erdos1099.erdos_1099.variants.factorial-3a1e58.lean; ./op begin restores it]

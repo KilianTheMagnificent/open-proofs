@@ -1,0 +1,5 @@
+# Attempt log: `Erdos1084.erdos_1084.variants.triangular_optimal_d2`
+
+Append-only. Record what was tried, dead ends, and the next idea, so later sessions do not repeat them.
+
+- 2026-11-15T05:00:42Z [agent] blocked: Exact candidate try1 has zero errors and one remaining gap. Verified n=0 via f(d,1)=0, full elementary estimate f(2,N)<=3N-3, resulting triangular upper 9n^2+9n, configuration-to-supremum lower bridge, and the real boundary-deletion algebra reducing a sharp estimate to Euler and peeled-edge estimates. Missing for n>0: formal planar boundary/face counting and an explicit triangular-lattice configuration with exact cardinality and 9n^2+3n contacts. The current 3-degeneracy library alone cannot give the sharp correction. Next: formalize boundary removal for separated planar unit-distance graphs, then triangular patch counting. Scratch helpers and exact log: work/goal-1084-sharp-assembly.lean and work/goal-1084-triangular-exact-try1.log. [work saved to work/attempts/Erdos1084.erdos_1084.variants.triangular_optimal_d2-46831b.lean; ./op begin restores it]
